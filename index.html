@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#040811">
+  <meta name="description" content="邱茂城的个人主页。在西安电子科技大学读书，关注 AI 智能体，也做 FPGA 视觉与电子设计。">
+  <title>邱茂城 · Maocheng Qiu — After Hours</title>
+  <link rel="icon" href="assets/smile.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="panels.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="face" viewBox="0 0 36 30"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 1h28v4h4v20h-4v4H4v-4H0V5h4zm0 4v20h28V5zm6 5h4v5h-4zm12 0h4v5h-4zM11 17h4v2h6v-2h4v3h-4v2h-6v-2h-4z"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 6l9 7 9-7"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M13 2H5v20h14V8zM13 2v6h6M8 13h8M8 17h5"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4.5 16H4a1.5 1.5 0 0 1-1.5-1.5v-10a2 2 0 0 1 2-2h10A1.5 1.5 0 0 1 16 4v.5"/></symbol>
+ <symbol id="light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M1 12q11-16 22 0-11 16-22 0z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+ <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 12h18"/></symbol>
+</svg>
+<main id="studio">
+ <header>
+  <button class="brand" data-open="about"><svg aria-hidden="true"><use href="#face"/></svg><span>Maocheng Qiu</span></button>
+  <nav>
+   <button data-open="about" data-text="about">关于我</button>
+   <a class="git" href="https://github.com/MaochengQiu" target="_blank" rel="noopener">GitHub</a>
+   <button data-open="contact" class="contact"><svg aria-hidden="true"><use href="#mail"/></svg><span data-text="contact">写封信</span></button>
+   <button id="language" aria-label="Switch to English"><svg aria-hidden="true"><use href="#world"/></svg><span>EN</span></button>
+  </nav>
+ </header>
+ <div class="intro">
+  <h1 lang="en">After <em>Hours<span>.</span></em></h1>
+  <p><span data-text="hello">我叫邱茂城，在西电读书。</span><br><span data-text="intro">研究 AI 智能体，也焊电路。</span></p>
+ </div>
+ <div class="scene">
+  <div class="picture">
+   <img id="scene" width="1672" height="941" alt="" fetchpriority="high" draggable="false">
+   <div class="cool"></div>
+   <div class="glow"></div>
+   <div class="crt-light"></div>
+   <div class="status-light"></div>
+   <svg viewBox="0 0 100 132" class="steam" aria-hidden="true"><path d="M48 131C25 97 92 88 54 48S20 11 33 -4"/><path d="M43 133C93 97 25 81 37 56S65 26 57 -6"/></svg>
+  </div>
+  <div class="objects">
+   <button id="computer" class="spot" data-open="signature" aria-haspopup="dialog"><span class="dot"></span><span class="tag" data-text="computer">点阵签名</span></button>
+   <button id="notebook" class="spot" data-open="about" aria-haspopup="dialog"><span class="dot"></span><span class="tag" data-text="book">关于我</span></button>
+   <button id="board" class="spot" data-open="vision" aria-haspopup="dialog"><span class="dot"></span><span class="tag" data-text="board">边缘相机</span></button>
+   <button id="scope" class="spot" data-open="signal" aria-haspopup="dialog"><span class="dot"></span><span class="tag" data-text="scope">示波器</span></button>
+   <button id="lamp" class="spot" aria-pressed="false"><span class="dot"><svg aria-hidden="true"><use href="#light"/></svg></span><span class="tag">调暗台灯</span></button>
+  </div>
+ </div>
+ <footer>
+  <div class="time"><svg aria-hidden="true"><use href="#pin"/></svg><span data-text="city">西安</span><time></time></div>
+  <button id="guide" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/></svg><span>显示物件名称</span></button>
+ </footer>
+</main>
+<dialog id="panel" aria-labelledby="panel-title">
+ <form method="dialog"><button class="dismiss" value="close" autofocus aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+ <div id="inside"></div>
+</dialog>
+<noscript>邱茂城 · 西安电子科技大学　<a href="mailto:maochengqiu261@gmail.com">maochengqiu261@gmail.com</a>　<a href="assets/Maocheng-Qiu-CV.pdf">简历</a></noscript>
+<script src="assets/desk.js"></script>
+<script src="text.js"></script>
+<script src="instruments.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
