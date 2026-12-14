@@ -50,8 +50,8 @@
   <div class="tools">
     <button class="icon-btn" id="language" type="button"><span lang="zh-CN">EN</span><span lang="en">中</span></button>
     <button class="icon-btn" id="theme" type="button"><svg class="i i-moon"><use href="#moon"/></svg><svg class="i i-sun"><use href="#sunicon"/></svg></button>
-    <details id="skyWrap">
-      <summary class="icon-btn" id="window" aria-controls="hint">
+    <div id="skyWrap">
+      <a class="icon-btn" id="window" href="https://maocheng.pages.dev/" aria-label="Beyond the Window">
         <svg viewBox="0 0 26 26" aria-hidden="true">
           <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--horizon)"/></linearGradient><clipPath id="glass"><rect x="2" y="2" width="22" height="22" rx="2"/></clipPath></defs>
           <g clip-path="url(#glass)">
@@ -66,18 +66,8 @@
           <g stroke="currentColor" fill="none" stroke-width="1.200"><rect x="2" y="2" width="22" height="22" rx="2"/>
             <path class="shutter" fill="#fff1" d="M3 3H13V23H3Z"/><path class="shutter right" fill="#fff1" d="M23 3H13V23H23Z"/></g>
         </svg>
-      </summary>
-      <div id="hint">
-        <svg viewBox="0 0 200 118" aria-hidden="true">
-          <rect width="200" height="118" fill="url(#sky)"/><circle id="bigSun" cx="145" cy="45" r="14" fill="#fff1c3"/>
-          <g class="cloud" fill="white" opacity=".64"><path d="M15 32q4-7 14-6q12-16 26 0q12 0 19 6Z"/><path d="M92 47q7-9 14-5q6-5 16 5Z"/></g>
-          <path fill="var(--far)" d="M0 76 38 47 52 55 64 51 117 79 162 58 200 69V118H0Z"/>
-          <path fill="var(--near)" d="M0 62Q60 72 85 86Q133 94 200 65V118H0Z"/>
-          <path fill="var(--horizon)" opacity=".62" d="M57 86H163L130 93L161 103L110 118H40L128 103L90 94L110 91Z"/>
-        </svg>
-        <div id="sceneName"></div>
-      </div>
-    </details>
+      </a>
+    </div>
   </div>
 </nav>
 </div>
@@ -244,6 +234,6 @@
   <figure><img draggable="false" alt=""><figcaption id="caption"></figcaption></figure>
 </dialog>
 <div id="notice" role="status" hidden><svg class="i"><use href="#check"/></svg><span></span></div>
-<script src="main.js"></script>
+<script src="main.js?v=window2"></script>
 </body>
 </html>

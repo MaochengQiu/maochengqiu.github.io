@@ -63,12 +63,8 @@ function sky() {
   $('#sun').setAttribute('cy', y);
   $('#stars').style.opacity = i === 3 ? 1 : 0;
   all('.cloud').forEach(el => el.style.opacity = i === 3 ? 0 : .84);
-  $('#bigSun').setAttribute('cy', i === 3 ? 78 : i === 2 ? 65 : i === 1 ? 32 : 52);
-  $('#sceneName').textContent = t(zh, en) + ' · ' + now.toTimeString().slice(0, 5);
 }
 setInterval(sky, 60000);
-document.addEventListener('click', e => { if (!skyWrap.contains(e.target)) skyWrap.open = false; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && skyWrap.open) { skyWrap.open = false; $('#window').focus(); } });
 
 /* ---------- Nav indicator + active section ---------- */
 const links = all('.nav-links a');

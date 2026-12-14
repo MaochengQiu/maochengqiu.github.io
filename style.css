@@ -173,22 +173,11 @@ main { position: relative; z-index: 1; }
 
 /* sky window */
 #skyWrap { position: relative; --sky: #4caaff; --horizon: #ecfaff; --far: #659cb4; --near: #307765; }
-#skyWrap summary { list-style: none; }
-#skyWrap summary::-webkit-details-marker { display: none; }
 #window svg { width: 22px; height: 22px; overflow: visible; }
 .shutter { transform-box: fill-box; transform-origin: left; transition: transform .25s var(--out); }
 .shutter.right { transform-origin: right; }
 #window:is(:hover, :focus-visible) .shutter { transform: scaleX(.34); }
-#skyWrap[open] .shutter { transform: scaleX(.07); }
-#skyWrap[open] #window { color: var(--fg); background: var(--chip); }
-#hint {
-  position: absolute; top: calc(100% + 18px); right: -8px; z-index: 5;
-  background: var(--pop); border-radius: 18px; padding: 8px 8px 12px; text-align: center; white-space: nowrap;
-  box-shadow: 0 0 0 1px var(--line), 0 24px 60px -12px rgba(0,0,0,.35);
-  transform-origin: 90% 0; animation: pop .26s var(--out);
-}
-#hint svg { width: min(264px, 70vw); height: auto; aspect-ratio: 200 / 118; border-radius: 12px; stroke: none; }
-#sceneName { font-size: 13px; color: var(--body); margin-top: 8px; font-variant-numeric: tabular-nums; }
+
 @keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(.95); } }
 
 /* ---------- Hero ---------- */
