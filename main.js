@@ -196,3 +196,29 @@ $('#copy').addEventListener('click', async () => {
 
 render();
 onScroll();
+
+/* Surface optics only. Remap the outer 10 pixels of the navigation capsule. */
+(() => {
+ const nav=document.querySelector('.nav');
+ if(!window.ResizeObserver || !CSS.supports('backdrop-filter','url(#optics)'))return;
+ const defs=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ defs.style.cssText='position:fixed;width:0;height:0;pointer-events:none';
+ defs.setAttribute('aria-hidden','true');
+ defs.innerHTML='<defs><filter id="optics" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage preserveAspectRatio="none" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter></defs>';
+ document.body.append(defs);
+ new ResizeObserver(()=>{
+  const w=nav.offsetWidth,h=nav.offsetHeight,r=h/2;
+  if(!w||!h)return;
+  const c=document.createElement('canvas'); c.width=w;c.height=h;
+  const g=c.getContext('2d'),map=g.createImageData(w,h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const a=x+.5-Math.max(r,Math.min(w-r,x+.5)),b=y+.5-r,d=Math.hypot(a,b);
+   const f=115*Math.max(0,1-Math.max(0,r-d)/10)**2/Math.max(1,d);
+   map.data.set([128-a*f,128-b*f,128,255],(y*w+x)*4);
+  }
+  g.putImageData(map,0,0);
+  const field=defs.querySelector('feImage');
+  field.setAttribute('width',w);field.setAttribute('height',h);field.setAttribute('href',c.toDataURL());
+  nav.style.backdropFilter='url(#optics)';
+ }).observe(nav);
+})();

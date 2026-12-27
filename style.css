@@ -382,3 +382,36 @@ dialog figcaption { text-align: center; font-size: 14px; margin-top: 14px; color
   .js .reveal { opacity: 1; transform: none; }
   .wire::after { display: none; }
 }
+
+/* Ocean finish. Keep the deployed grid, type and spacing intact. */
+:root{
+ --bg:#f0f5fb;--fg:#102b47;--fg-fade:#415975;--body:#344e68;--sub:#506681;--link:#105389;--accent:#075ca1;--btn-bg:#12375a;--btn-fg:#fff;
+ --card:linear-gradient(145deg,#ffffffeb,#f9fcffbb 60%,#e1eef9b8);
+ --edge-top:#fff;--edge-bot:#7a9fc64f;--ring:#46719e1a;
+ --shadow:inset 0 2px 2px #fff,inset 0 -3px 5px #2259890b,0 3px 6px -4px #12375938,0 23px 43px -22px #133e6b40;
+ --chip:#31577e0b;--chip-line:#2c598820;--line:#28476624;
+ --nav:linear-gradient(180deg,#f7fdff4d,#f3faffea 23% 77%,#c3dcfa55);
+ --sky-light:#aad6fa9e;--sky-deep:#75adea49;--rim:#ffffffec;
+ --grid:#244f800a;--hot-rgb:36 104 182;--grain:.022;
+}
+:root.dark{
+ --bg:#081524;--fg:#eef6ff;--fg-fade:#b3c7df;--body:#c8d7e7;--sub:#a5bad2;--link:#96ccff;--accent:#86bdf6;--btn-bg:#e6f2ff;--btn-fg:#102235;
+ --card:linear-gradient(145deg,#1f3951e8,#102234da);--ring:#cdeaff15;--edge-top:#c4e2ff46;--edge-bot:#0004;
+ --shadow:inset 0 2px 2px #ffffff0e,0 4px 8px #0002,0 24px 44px -20px #0009;
+ --chip:#cae4ff0e;--chip-line:#c9e0ff20;--line:#cbe1ff22;--nav:linear-gradient(#27537a55,#10253af2 22% 78%,#2444687a);
+ --sky-light:#15569282;--sky-deep:#2060a549;--rim:#e7f6ff55;--grid:#bedfff0b;
+}
+body{background:radial-gradient(ellipse 62% 500px at 90% 0,var(--sky-light),transparent),radial-gradient(ellipse 62% 470px at 5% 25%,var(--sky-deep),transparent),var(--bg)}
+.card,.nav,dialog::backdrop,.close,#notice{-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav{box-shadow:inset 0 1.5px 1px var(--rim),inset 1px 0 2px var(--rim),inset 0 -2px 3px #23548733,0 0 0 1px var(--ring),0 9px 24px -7px #0b345c42}
+.portrait.card{box-shadow:inset 0 2px 2px var(--rim),0 4px 7px -3px #0a315139,0 26px 44px -19px #0c355e70}
+.icon-btn:active,.btn:active{transform:scale(.97)}
+@media(prefers-reduced-transparency:reduce){.nav,.card{background:var(--pop);backdrop-filter:none!important}}
+
+.hero{padding-bottom:0}
+section{margin-top:72px}
+h2{margin-bottom:24px}
+footer{margin-top:64px}
+.cuts{display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#153755,#091c31);box-shadow:inset 0 1px 2px #b5deff44}
+.cuts svg{width:100%;max-width:472px;height:auto;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+@media(max-width:720px){section,footer{margin-top:48px}h2{margin-bottom:18px}.hero{gap:22px}.stack{gap:16px}}
