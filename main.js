@@ -7,37 +7,15 @@ const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
 /* ---------- Language & theme ---------- */
 let english = root.lang === 'en';
+let dark = root.classList.contains('dark');
 const t = (zh, en) => english ? en : zh;
-const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-const themeSelect = $('#theme');
-let theme = 'system';
-try {
-  const savedTheme = localStorage.getItem('mq-theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
-} catch {}
 
 const imgs = all('.media img');
 
-function renderTheme() {
-  const dark = theme === 'system' ? systemTheme.matches : theme === 'dark';
-  root.classList.toggle('dark', dark);
-  $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
-  const labels = {
-    system: t('跟随系统', 'Follow system'),
-    light: t('浅色', 'Light'),
-    dark: t('深色', 'Dark'),
-  };
-  for (const option of themeSelect.options) {
-    option.textContent = labels[option.value];
-  }
-  themeSelect.value = theme;
-  themeSelect.setAttribute('aria-label', t('外观', 'Appearance'));
-  themeSelect.title = labels[theme];
-}
-
 function render() {
   root.lang = english ? 'en' : 'zh-CN';
-  renderTheme();
+  root.classList.toggle('dark', dark);
+  $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
   document.title = t('邱茂城 · Maocheng Qiu', 'Maocheng Qiu · 邱茂城');
   $('.nav').setAttribute('aria-label', t('主导航', 'Primary'));
   $('.portrait img').alt = t('邱茂城 · Maocheng Qiu', $('.portrait img').dataset.alt);
@@ -47,6 +25,7 @@ function render() {
   });
   const labels = {
     '#language': t('Switch to English', '切换至中文'),
+    '#theme': dark ? t('浅色模式', 'Light mode') : t('深色模式', 'Dark mode'),
     '#window': t('窗外界', 'Beyond the Window'),
     '#copy': t('复制邮箱', 'Copy email'),
     '.close': t('关闭', 'Close'),
@@ -78,14 +57,11 @@ $('#language').addEventListener('click', () => {
   if (atEnd) scrollTo({ top: root.scrollHeight, behavior: 'instant' });
   else if (anchor) scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
 });
-themeSelect.addEventListener('change', () => {
+$('#theme').addEventListener('click', () => {
   animateTheme();
-  theme = themeSelect.value;
-  save('mq-theme', theme);
-  renderTheme();
-});
-systemTheme.addEventListener('change', () => {
-  if (theme === 'system') renderTheme();
+  dark = !dark;
+  save('mq-theme', dark ? 'dark' : 'light');
+  render();
 });
 addEventListener('pageshow', render);
 
