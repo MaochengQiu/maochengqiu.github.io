@@ -293,12 +293,12 @@ function showSlide(index) {
   const el = slides[slideIndex];
   const image = $('img', dlg);
   const preview = el.currentSrc || el.src;
-  const original = el.dataset.original || el.getAttribute('src');
+  const original = new URL(el.dataset.original || el.src, document.baseURI).href;
   image.onerror = () => {
     image.onerror = null;
-    if (image.src !== preview) image.src = preview;
+    if (image.src !== original) image.src = original;
   };
-  image.src = original;
+  image.src = preview;
   image.alt = el.alt;
   $('.original', dlg).href = original;
   const count = slides.length > 1 ? (slideIndex + 1) + ' / ' + slides.length + ' · ' : '';

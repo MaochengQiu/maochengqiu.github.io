@@ -17,7 +17,7 @@
   if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -317,24 +317,24 @@
       <div class="visual gallery">
         <figure>
           <button class="media" type="button" aria-haspopup="dialog">
-            <img draggable="false" src="assets/pcb-split.jpg" width="1432" height="805" loading="lazy" alt="摄像头拍摄 PCB 图案，显示器左右分别显示同一视野的灰度图和二值边缘图" data-alt="The monitor shows the grayscale input and binary edges for the same PCB scene">
+            <img draggable="false" src="assets/chip-angle-preview.webp" data-original="assets/chip-angle.png" width="1080" height="520" loading="lazy" alt="芯片贴装角度检测示意图，白色虚线为水平基准，红框标出模拟偏转 16° 的芯片" data-alt="Chip placement angle detection illustration with white horizontal references and a red outline marking a simulated 16° rotation">
             <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
           </button>
-          <figcaption><span lang="zh-CN">同视野分屏 · 灰度原图与二值边缘</span><span lang="en">Split view · Grayscale and binary edges</span></figcaption>
+          <figcaption><span lang="zh-CN">芯片贴装角度检测</span><span lang="en">Chip placement angle detection</span></figcaption>
         </figure>
         <figure>
           <button class="media" type="button" aria-haspopup="dialog">
-            <img draggable="false" src="assets/product-front.jpg" width="780" height="585" loading="lazy" alt="Ti60F225 开发板与双自由度摄像头云台" data-alt="Ti60F225 development board and two-axis camera mount">
+            <img draggable="false" src="assets/product-front-preview.webp" data-original="assets/product-front.jpg" width="780" height="585" loading="lazy" alt="Ti60F225 开发板与双自由度摄像头云台" data-alt="Ti60F225 development board and two-axis camera mount">
             <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
           </button>
           <figcaption><span lang="zh-CN">整机与相机云台</span><span lang="en">Board and camera</span></figcaption>
         </figure>
         <figure>
           <button class="media" type="button" aria-haspopup="dialog">
-            <img class="chip-angle" draggable="false" src="assets/chip-angle-preview.webp" data-original="assets/chip-angle.png" width="1080" height="520" loading="lazy" alt="芯片贴装偏角示意图，白色虚线为水平基准，红框标出模拟偏转 16° 的芯片" data-alt="Illustration of chip placement with white horizontal reference lines and a red outline marking a simulated 16° rotation">
+            <img draggable="false" src="assets/pcb-split-preview.webp" data-original="assets/pcb-split.jpg" width="960" height="540" loading="lazy" alt="摄像头拍摄 PCB 图案，显示器左右分别显示同一视野的灰度图和二值边缘图" data-alt="The monitor shows the grayscale input and binary edges for the same PCB scene">
             <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
           </button>
-          <figcaption><span lang="zh-CN">芯片贴装偏角示意</span><span lang="en">Chip rotation illustration</span></figcaption>
+          <figcaption><span lang="zh-CN">同视野分屏 · 灰度原图与二值边缘</span><span lang="en">Split view · Grayscale and binary edges</span></figcaption>
         </figure>
       </div>
       <details class="technical">
@@ -395,6 +395,6 @@
 </dialog>
 <dialog class="map-dialog" aria-label="CampusRAG 系统架构"></dialog>
 <div id="notice" role="status" hidden><svg class="i"><use href="#check"/></svg><span></span></div>
-<script src="main.js?v=9"></script>
+<script src="main.js?v=10"></script>
 </body>
 </html>
