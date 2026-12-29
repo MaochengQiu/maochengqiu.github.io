@@ -88,7 +88,7 @@ img { display: block; max-width: 100%; -webkit-user-drag: none; }
 :root[lang="en"] [lang="zh-CN"], :root:not([lang="en"]) [lang="en"],
 :root.dark .i-moon, :root:not(.dark) .i-sun, [hidden] { display: none !important; }
 .short { display: none; }
-:root:not(.js) :is(#language, #theme, #copy) { display: none; }
+:root:not(.js) :is(#language, .theme-picker, #copy) { display: none; }
 
 .wrap { width: min(1080px, calc(100% - 96px)); margin-inline: auto; }
 main { position: relative; }
@@ -189,6 +189,12 @@ h2 { font-size: clamp(26px, 3vw, 32px); margin-bottom: 20px; }
 }
 .icon-btn:hover { color: var(--fg); background: var(--pressed); }
 .icon-btn:active, .btn:active { transform: scale(.97); }
+.theme-picker { position: relative; }
+.theme-picker:has(select:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-picker select {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: pointer; font-size: 16px;
+}
 
 /* sky window */
 #skyWrap { position: relative; --sky: #4caaff; --horizon: #ecfaff; --far: #659cb4; --near: #307765; }
@@ -223,7 +229,13 @@ h1 { font-size: clamp(60px, 7vw, 82px); line-height: 1.12; }
     background-clip: text; color: transparent;
   }
 }
-:root[lang="en"] h1 { font-size: clamp(45px, 5.8vw, 74px); letter-spacing: -.04em; }
+:root[lang="en"] h1 {
+  font-size: clamp(45px, 5.8vw, 74px);
+  line-height: 1.24;
+  letter-spacing: -.04em;
+  /* Keep descenders inside the gradient background's paint area. */
+  padding-bottom: .1em;
+}
 .alt-name { font-size: 21px; color: var(--sub); line-height: 1.45; margin-top: 6px; }
 .intro { align-self: start; }
 .intro strong { color: var(--fg); font-weight: 600; }

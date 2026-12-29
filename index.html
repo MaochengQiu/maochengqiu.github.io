@@ -14,10 +14,10 @@
   d.classList.add('js');
   if(get('mq-lang')==='en')d.lang='en';
   var t=get('mq-theme');
-  if(t?t==='dark':window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)d.classList.add('dark');
+  if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -49,7 +49,15 @@
   <i class="sep"></i>
   <div class="tools">
     <button class="icon-btn" id="language" type="button"><span lang="zh-CN">EN</span><span lang="en">中</span></button>
-    <button class="icon-btn" id="theme" type="button"><svg class="i i-moon"><use href="#moon"/></svg><svg class="i i-sun"><use href="#sunicon"/></svg></button>
+    <div class="theme-picker icon-btn">
+      <svg class="i i-moon" aria-hidden="true"><use href="#moon"/></svg>
+      <svg class="i i-sun" aria-hidden="true"><use href="#sunicon"/></svg>
+      <select id="theme" aria-label="外观">
+        <option value="system">跟随系统</option>
+        <option value="light">浅色</option>
+        <option value="dark">深色</option>
+      </select>
+    </div>
     <div id="skyWrap">
       <a class="icon-btn" id="window" href="https://maocheng.pages.dev/" aria-label="Beyond the Window">
         <svg viewBox="0 0 26 26" aria-hidden="true">
@@ -395,6 +403,6 @@
 </dialog>
 <dialog class="map-dialog" aria-label="CampusRAG 系统架构"></dialog>
 <div id="notice" role="status" hidden><svg class="i"><use href="#check"/></svg><span></span></div>
-<script src="main.js?v=6"></script>
+<script src="main.js?v=7"></script>
 </body>
 </html>
