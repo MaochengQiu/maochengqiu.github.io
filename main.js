@@ -271,6 +271,19 @@ mapDialog.addEventListener('close', () => {
   mapZoom.focus({ preventScroll: true });
 });
 
+/* A preview can fail before the script runs. Try one alternate URL at most. */
+imgs.forEach(el => {
+  const retry = () => {
+    el.removeEventListener('error', retry);
+    const url = new URL(el.dataset.original || el.src, document.baseURI);
+    url.searchParams.set('retry', '1');
+    el.loading = 'eager';
+    el.src = url.href;
+  };
+  el.addEventListener('error', retry);
+  if (el.complete && !el.naturalWidth) retry();
+});
+
 /* ---------- Lightbox ---------- */
 const dlg = $('dialog');
 const prev = $('.prev', dlg), next = $('.next', dlg);
@@ -279,9 +292,15 @@ function showSlide(index) {
   slideIndex = (index + slides.length) % slides.length;
   const el = slides[slideIndex];
   const image = $('img', dlg);
-  image.src = el.currentSrc || el.src;
+  const preview = el.currentSrc || el.src;
+  const original = el.dataset.original || el.getAttribute('src');
+  image.onerror = () => {
+    image.onerror = null;
+    if (image.src !== preview) image.src = preview;
+  };
+  image.src = original;
   image.alt = el.alt;
-  $('.original', dlg).href = image.src;
+  $('.original', dlg).href = original;
   const count = slides.length > 1 ? (slideIndex + 1) + ' / ' + slides.length + ' · ' : '';
   $('#caption').textContent = count + el.alt;
   prev.hidden = next.hidden = slides.length < 2;
