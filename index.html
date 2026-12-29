@@ -17,7 +17,7 @@
   if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -331,10 +331,10 @@
         </figure>
         <figure>
           <button class="media" type="button" aria-haspopup="dialog">
-            <img draggable="false" src="assets/dual-target-g3.jpg" width="1129" height="1213" loading="lazy" alt="G3 固件上板实拍，屏幕标出圆和矩形两个目标" data-alt="G3 running on the board, with a circle and a rectangle identified together">
+            <img draggable="false" src="assets/edge-preview.webp" data-original="assets/edge.jpg" width="960" height="720" loading="lazy" alt="FPGA 输出的 PCB 二值边缘，显示芯片引脚、焊盘与接口轮廓" data-alt="FPGA binary edge output showing chip pins, pads and connectors on a PCB">
             <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
           </button>
-          <figcaption><span lang="zh-CN">双目标识别实拍</span><span lang="en">Two-object demo</span></figcaption>
+          <figcaption><span lang="zh-CN">PCB 边缘检测特写</span><span lang="en">PCB edge detail</span></figcaption>
         </figure>
       </div>
       <details class="technical">
@@ -356,10 +356,10 @@
         <div class="supplement">
         <figure>
           <button class="media" type="button" aria-haspopup="dialog">
-            <img draggable="false" src="assets/edge-preview.webp" data-original="assets/edge.jpg" width="960" height="720" loading="lazy" alt="密集 PCB 结构的边缘输出实拍" data-alt="Edge output for a densely populated PCB">
+            <img draggable="false" src="assets/dual-target-g3.jpg" width="1129" height="1213" loading="lazy" alt="G3 固件上板实拍，屏幕标出圆和矩形两个目标" data-alt="G3 running on the board, with a circle and a rectangle identified together">
             <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
           </button>
-          <figcaption><span lang="zh-CN">PCB 边缘输出实拍</span><span lang="en">PCB edge output</span></figcaption>
+          <figcaption><span lang="zh-CN">G3 双目标识别实拍 · 圆形与矩形</span><span lang="en">G3 on-board detection · Circle and rectangle</span></figcaption>
         </figure>
         </div>
       </details>
@@ -395,6 +395,6 @@
 </dialog>
 <dialog class="map-dialog" aria-label="CampusRAG 系统架构"></dialog>
 <div id="notice" role="status" hidden><svg class="i"><use href="#check"/></svg><span></span></div>
-<script src="main.js?v=8"></script>
+<script src="main.js?v=9"></script>
 </body>
 </html>
