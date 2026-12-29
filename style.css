@@ -421,6 +421,7 @@ details[open] > summary .i { transform: rotate(180deg); }
 .media img { width: 100%; height: auto; transition: transform .65s var(--out); }
 .gallery figure + figure .media { border-radius: 12px; }
 .gallery figure + figure img { aspect-ratio: 1.55; object-fit: cover; }
+.gallery .chip-angle { object-position: 16% center; }
 #ticup .gallery figure + figure img { object-fit: contain; background: white; }
 .gallery figcaption, .supplement figcaption {
   margin-top: 8px; color: var(--sub); font-size: 13px; line-height: 1.5; text-align: center; text-wrap: balance;

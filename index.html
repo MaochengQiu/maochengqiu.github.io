@@ -17,7 +17,7 @@
   if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -331,10 +331,10 @@
         </figure>
         <figure>
           <button class="media" type="button" aria-haspopup="dialog">
-            <img draggable="false" src="assets/edge-preview.webp" data-original="assets/edge.jpg" width="960" height="720" loading="lazy" alt="FPGA 输出的 PCB 二值边缘，显示芯片引脚、焊盘与接口轮廓" data-alt="FPGA binary edge output showing chip pins, pads and connectors on a PCB">
+            <img class="chip-angle" draggable="false" src="assets/chip-angle-preview.webp" data-original="assets/chip-angle.png" width="1080" height="520" loading="lazy" alt="芯片贴装偏角示意图，白色虚线为水平基准，红框标出模拟偏转 16° 的芯片" data-alt="Illustration of chip placement with white horizontal reference lines and a red outline marking a simulated 16° rotation">
             <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
           </button>
-          <figcaption><span lang="zh-CN">PCB 边缘检测特写</span><span lang="en">PCB edge detail</span></figcaption>
+          <figcaption><span lang="zh-CN">芯片贴装偏角示意</span><span lang="en">Chip rotation illustration</span></figcaption>
         </figure>
       </div>
       <details class="technical">
