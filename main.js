@@ -1,10 +1,8 @@
 const $ = (s, r = document) => r.querySelector(s);
 const all = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
 /* ---------- Language & theme ---------- */
@@ -17,8 +15,9 @@ const imgs = all('.media img');
 function render() {
   root.lang = english ? 'en' : 'zh-CN';
   root.classList.toggle('dark', dark);
-  $('meta[name=theme-color]').content = dark ? '#08090a' : '#f5f5f7';
+  $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
   document.title = t('邱茂城 · Maocheng Qiu', 'Maocheng Qiu · 邱茂城');
+  $('.nav').setAttribute('aria-label', t('主导航', 'Primary'));
   $('.portrait img').alt = t('邱茂城 · Maocheng Qiu', $('.portrait img').dataset.alt);
   imgs.forEach(el => {
     el.alt = t(el.dataset.zh ??= el.alt, el.dataset.alt);
@@ -30,22 +29,40 @@ function render() {
     '#window': t('窗外界', 'Beyond the Window'),
     '#copy': t('复制邮箱', 'Copy email'),
     '.close': t('关闭', 'Close'),
+    '.prev': t('上一张', 'Previous image'),
+    '.next': t('下一张', 'Next image'),
   };
   for (const [sel, label] of Object.entries(labels)) {
     const el = $(sel); el.title = label; el.setAttribute('aria-label', label);
   }
+  updateMapLabels();
   sky();
-  requestAnimationFrame(() => moveIndicator());
+  scheduleNavLayout();
 }
 
 function animateTheme() {
-  if (reduced) return;
+  if (reduced.matches) return;
   root.classList.add('theming');
   clearTimeout(animateTheme.id);
   animateTheme.id = setTimeout(() => root.classList.remove('theming'), 500);
 }
-$('#language').addEventListener('click', () => { english = !english; save('mq-lang', english ? 'en' : 'zh'); render(); });
-$('#theme').addEventListener('click', () => { animateTheme(); dark = !dark; save('mq-theme', dark ? 'dark' : 'light'); render(); });
+$('#language').addEventListener('click', () => {
+  // Translated descriptions can change the height of every preceding project.
+  const atEnd = reachedBottom();
+  const anchor = all('main section, .project').reverse().find(el => el.getBoundingClientRect().top <= 120);
+  const top = anchor?.getBoundingClientRect().top;
+  english = !english;
+  save('mq-lang', english ? 'en' : 'zh');
+  render();
+  if (atEnd) scrollTo({ top: root.scrollHeight, behavior: 'instant' });
+  else if (anchor) scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
+});
+$('#theme').addEventListener('click', () => {
+  animateTheme();
+  dark = !dark;
+  save('mq-theme', dark ? 'dark' : 'light');
+  render();
+});
 addEventListener('pageshow', render);
 
 /* ---------- Sky window ---------- */
@@ -53,11 +70,11 @@ const skyWrap = $('#skyWrap');
 function sky() {
   const now = new Date(), h = now.getHours() + now.getMinutes() / 60;
   const i = h < 5 || h >= 19.5 ? 3 : h < 8 ? 0 : h < 16.5 ? 1 : 2;
-  const [a, b, c, d, y, zh, en] = [
-    ['#96bcdf', '#ffe7c5', '#939ac1', '#55738e', 13, '晨光', 'Dawn'],
-    ['#4caaff', '#ecfaff', '#659cb4', '#307765', 8, '晴昼', 'Daylight'],
-    ['#9882c8', '#ffb064', '#ad6371', '#593e68', 14, '落日', 'Sunset'],
-    ['#17284f', '#f49885', '#57517a', '#222d4b', 16, '暮色', 'Twilight'],
+  const [a, b, c, d, y] = [
+    ['#96bcdf', '#ffe7c5', '#939ac1', '#55738e', 13],
+    ['#4caaff', '#ecfaff', '#659cb4', '#307765', 8],
+    ['#9882c8', '#ffb064', '#ad6371', '#593e68', 14],
+    ['#17284f', '#f49885', '#57517a', '#222d4b', 16],
   ][i];
   Object.entries({ sky: a, horizon: b, far: c, near: d }).forEach(([k, v]) => skyWrap.style.setProperty('--' + k, v));
   $('#sun').setAttribute('cy', y);
@@ -70,114 +87,219 @@ setInterval(sky, 60000);
 const links = all('.nav-links a');
 const ind = $('.ind');
 const sections = links.map(a => $(a.getAttribute('href')));
-let active = null, hovered = null;
+let active = null;
+let ticking = false;
+let layoutChanged = true;
+
+function reachedBottom() {
+  return scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2;
+}
 
 function moveIndicator() {
-  const target = hovered || active;
-  if (!target) { ind.style.opacity = 0; return; }
-  ind.style.width = target.offsetWidth + 'px';
-  ind.style.transform = `translateX(${target.offsetLeft}px)`;
+  if (!active) {
+    ind.style.opacity = 0;
+    return;
+  }
+  ind.style.width = active.offsetWidth + 'px';
+  ind.style.transform = `translateX(${active.offsetLeft}px)`;
   ind.style.opacity = 1;
   if (!ind.classList.contains('ready')) requestAnimationFrame(() => ind.classList.add('ready'));
 }
-links.forEach(a => {
-  a.addEventListener('pointerenter', () => { hovered = a; moveIndicator(); });
-  a.addEventListener('pointerleave', () => { hovered = null; moveIndicator(); });
-  a.addEventListener('focus', () => { hovered = a; moveIndicator(); });
-  a.addEventListener('blur', () => { hovered = null; moveIndicator(); });
-});
-let ticking = false;
-function onScroll() {
-  if (ticking) return; ticking = true;
-  requestAnimationFrame(() => {
-    ticking = false;
-    const line = innerHeight * .4;
-    let cur = null;
-    sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) cur = links[i]; });
-    if (cur !== active) {
-      active = cur;
-      links.forEach(l => l.classList.toggle('on', l === active));
-      moveIndicator();
+
+function updateNav() {
+  ticking = false;
+  // A short final section may never reach the reading line.
+  const line = Math.min(200, innerHeight * .35);
+  let current = null;
+  sections.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= line) current = links[i];
+  });
+  if (reachedBottom()) current = links[links.length - 1];
+  if (current === active && !layoutChanged) return;
+  layoutChanged = false;
+  active = current;
+  links.forEach(link => {
+    link.classList.toggle('on', link === active);
+    if (link === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  moveIndicator();
+}
+
+function scheduleNavUpdate() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(updateNav);
+}
+function scheduleNavLayout() {
+  layoutChanged = true;
+  scheduleNavUpdate();
+}
+addEventListener('scroll', scheduleNavUpdate, { passive: true });
+addEventListener('resize', scheduleNavLayout);
+if (window.ResizeObserver) {
+  const layout = new ResizeObserver(scheduleNavLayout);
+  [$('.nav-links'), $('.hero'), ...sections].forEach(el => layout.observe(el));
+}
+
+/* ---------- Section entrances ---------- */
+if (!reduced.matches && window.IntersectionObserver) {
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
     }
   });
+  all('section .reveal').forEach(el => io.observe(el));
 }
-addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', () => { moveIndicator(); onScroll(); });
 
-/* ---------- Reveal + count-up ---------- */
-function countUp(el) {
-  const to = parseFloat(el.dataset.count), dec = +el.dataset.dec;
-  if (reduced) return;
-  const start = performance.now(), dur = 1400;
-  const tick = now => {
-    const p = Math.min((now - start) / dur, 1), e = 1 - Math.pow(2, -10 * p);
-    el.textContent = (to * (p === 1 ? 1 : e)).toFixed(dec);
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  el.textContent = (0).toFixed(dec);
-  requestAnimationFrame(tick);
+/* ---------- Light on the glass surfaces ---------- */
+const light = $('.cursor-light');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+let highlighted = null;
+let lightFrame = 0;
+let pointerX, pointerY;
+
+function highlight(card) {
+  if (card === highlighted) return;
+  highlighted?.classList.remove('lit');
+  highlighted?.style.removeProperty('--mx');
+  highlighted?.style.removeProperty('--my');
+  highlighted = card;
+  card?.classList.add('lit');
 }
-const io = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    en.target.classList.add('in');
-    all('[data-count]', en.target).forEach(countUp);
-    io.unobserve(en.target);
-  });
-}, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-all('.reveal').forEach(el => io.observe(el));
-
-/* ---------- Pointer effects (mouse only) ---------- */
-if (finePointer) {
-  let px = 0, py = 0, raf = 0;
-  document.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    px = e.clientX; py = e.clientY;
-    if (!raf) raf = requestAnimationFrame(() => {
-      raf = 0;
-      root.style.setProperty('--cx', px + 'px');
-      root.style.setProperty('--cy', py + 'px');
-    });
-    const card = e.target.closest?.('.card');
-    if (card) {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', e.clientX - r.left + 'px');
-      card.style.setProperty('--my', e.clientY - r.top + 'px');
-    }
-  }, { passive: true });
-
-  const pt = $('#portrait');
-  if (!reduced) {
-    pt.addEventListener('pointermove', e => {
-      const r = pt.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      pt.classList.add('live');
-      pt.style.transform = `rotateX(${(.5 - y) * 7}deg) rotateY(${(x - .5) * 9}deg) scale(1.015)`;
-      pt.style.setProperty('--gx', x * 100 + '%');
-      pt.style.setProperty('--gy', y * 100 + '%');
-    });
-    pt.addEventListener('pointerleave', () => { pt.classList.remove('live'); pt.style.transform = ''; });
+function resetLight() {
+  cancelAnimationFrame(lightFrame);
+  lightFrame = 0;
+  highlight(null);
+  light.removeAttribute('style');
+}
+function drawLight() {
+  lightFrame = 0;
+  const card = document.elementFromPoint(pointerX, pointerY)?.closest('.glass');
+  const box = card?.getBoundingClientRect();
+  highlight(card);
+  light.style.setProperty('--x', pointerX + 'px');
+  light.style.setProperty('--y', pointerY + 'px');
+  if (card) {
+    card.style.setProperty('--mx', (pointerX - box.left) + 'px');
+    card.style.setProperty('--my', (pointerY - box.top) + 'px');
   }
 }
+document.addEventListener('pointermove', e => {
+  if (!finePointer.matches || e.pointerType !== 'mouse' || reduced.matches) return;
+  pointerX = e.clientX;
+  pointerY = e.clientY;
+  if (!lightFrame) lightFrame = requestAnimationFrame(drawLight);
+}, { passive: true });
+document.addEventListener('pointerleave', resetLight);
+addEventListener('blur', resetLight);
+addEventListener('scroll', () => { if (highlighted) highlight(null); }, { passive: true });
+reduced.addEventListener('change', resetLight);
 
-/* ---------- Expandable details ---------- */
-const toggle = $('.toggle'), panel = $('#spec');
-panel.inert = true;
-toggle.addEventListener('click', () => {
-  const open = toggle.getAttribute('aria-expanded') !== 'true';
-  toggle.setAttribute('aria-expanded', open);
-  panel.classList.toggle('open', open);
-  panel.inert = !open;
+/* ---------- Portrait ---------- */
+const portrait = $('.portrait');
+function resetPortrait() {
+  portrait.classList.remove('live');
+  portrait.style.transform = '';
+}
+portrait.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || reduced.matches) return;
+  const r = portrait.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  const y = (e.clientY - r.top) / r.height;
+  portrait.classList.add('live');
+  portrait.style.transform = `rotateX(${(.5 - y) * 6}deg) rotateY(${(x - .5) * 8}deg) scale(1.012)`;
+  portrait.style.setProperty('--gx', x * 100 + '%');
+  portrait.style.setProperty('--gy', y * 100 + '%');
+});
+portrait.addEventListener('pointerleave', resetPortrait);
+portrait.addEventListener('pointercancel', resetPortrait);
+reduced.addEventListener('change', resetPortrait);
+
+/* ---------- CampusRAG architecture ---------- */
+const mapSlot = $('.map-slot');
+const mapPanel = $('.architecture');
+const mapDialog = $('.map-dialog');
+const mapZoom = $('.map-zoom');
+const routes = all('.routes button');
+let selectedRoute = mapPanel.dataset.route;
+
+function updateMapLabels() {
+  mapDialog.setAttribute('aria-label', t('CampusRAG 系统架构', 'CampusRAG architecture'));
+  mapZoom.title = mapDialog.open ? t('关闭', 'Close') : t('放大架构图', 'Enlarge diagram');
+  mapZoom.setAttribute('aria-label', mapZoom.title);
+  $('use', mapZoom).setAttribute('href', mapDialog.open ? '#close' : '#zoom');
+}
+
+function showRoute(route) {
+  mapPanel.dataset.route = route;
+  routes.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.route === route)));
+}
+
+routes.forEach(btn => btn.addEventListener('click', () => {
+  selectedRoute = btn.dataset.route;
+  showRoute(selectedRoute);
+  // Start both inputs and the selected branch on the same clock.
+  $('.pulses', mapPanel).getAnimations({ subtree: true }).forEach(animation => animation.currentTime = 0);
+}));
+
+// Temporarily preview a branch with a mouse. Taps and keyboard selection persist.
+all('.map-node.qa, .map-node.grades', mapPanel).forEach(node => {
+  node.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') showRoute(node.classList.contains('qa') ? 'qa' : 'grades');
+  });
+  node.addEventListener('pointerleave', () => showRoute(selectedRoute));
+});
+
+mapZoom.addEventListener('click', () => {
+  if (mapDialog.open) return mapDialog.close();
+  mapSlot.style.height = mapPanel.getBoundingClientRect().height + 'px';
+  mapDialog.append(mapPanel);
+  mapDialog.showModal();
+  updateMapLabels();
+  mapZoom.focus({ preventScroll: true });
+});
+mapDialog.addEventListener('click', event => {
+  if (event.target === mapDialog) mapDialog.close();
+});
+mapDialog.addEventListener('close', () => {
+  mapSlot.append(mapPanel);
+  mapSlot.style.height = '';
+  updateMapLabels();
+  mapZoom.focus({ preventScroll: true });
 });
 
 /* ---------- Lightbox ---------- */
 const dlg = $('dialog');
+const prev = $('.prev', dlg), next = $('.next', dlg);
+let slides = [], slideIndex = 0;
+function showSlide(index) {
+  slideIndex = (index + slides.length) % slides.length;
+  const el = slides[slideIndex];
+  const image = $('img', dlg);
+  image.src = el.currentSrc || el.src;
+  image.alt = el.alt;
+  $('.original', dlg).href = image.src;
+  const count = slides.length > 1 ? (slideIndex + 1) + ' / ' + slides.length + ' · ' : '';
+  $('#caption').textContent = count + el.alt;
+  prev.hidden = next.hidden = slides.length < 2;
+}
 imgs.forEach(el => el.parentElement.addEventListener('click', () => {
-  $('dialog img').src = el.currentSrc || el.src;
-  $('#caption').textContent = el.alt;
+  slides = all('.media img', el.closest('article'));
+  showSlide(slides.indexOf(el));
   dlg.showModal();
 }));
-dlg.addEventListener('click', e => { if (e.target.tagName !== 'IMG') dlg.close(); });
+prev.addEventListener('click', () => showSlide(slideIndex - 1));
+next.addEventListener('click', () => showSlide(slideIndex + 1));
+dlg.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') showSlide(slideIndex - 1);
+  if (e.key === 'ArrowRight') showSlide(slideIndex + 1);
+});
+dlg.addEventListener('click', e => {
+  if (e.target === dlg || e.target.closest('.close')) dlg.close();
+});
 
 /* ---------- Copy email ---------- */
 let timer;
@@ -195,7 +317,6 @@ $('#copy').addEventListener('click', async () => {
 });
 
 render();
-onScroll();
 
 /* Surface optics only. Remap the outer 10 pixels of the navigation capsule. */
 (() => {
@@ -219,6 +340,6 @@ onScroll();
   g.putImageData(map,0,0);
   const field=defs.querySelector('feImage');
   field.setAttribute('width',w);field.setAttribute('height',h);field.setAttribute('href',c.toDataURL());
-  nav.style.backdropFilter='url(#optics)';
+  nav.style.backdropFilter='blur(4px) saturate(155%) url(#optics)';
  }).observe(nav);
 })();

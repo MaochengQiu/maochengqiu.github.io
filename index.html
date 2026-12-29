@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="邱茂城，西安电子科技大学本科生。研究兴趣与精选工程项目。">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="description" content="邱茂城，西安电子科技大学本科生，研究大语言模型智能体的优化与评估。精选项目涵盖检索增强生成、信号测量和 FPGA 图像处理。">
+<meta name="theme-color" content="#eef5fc">
 <title>邱茂城 · Maocheng Qiu</title>
+<link rel="icon" type="image/svg+xml" href="assets/window.svg">
 <script>
 /* Apply language and theme before first paint to avoid a flash. */
 (function(){
@@ -16,15 +17,15 @@
   if(t?t==='dark':window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)d.classList.add('dark');
 })();
 </script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
 <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
-<symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6.5L20.500 7"/></symbol>
+<symbol id="mail-icon" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6.5L20.500 7"/></symbol>
 <symbol id="github" viewBox="0 0 24 24"><path d="M9 22v-3c-4 1-4-1-6-2m12 5v-4q0-1.500-1-2c4-.5 7-2 7-7q0-3-2-4 1-2 0-4-2 0-4 2-3-1-6 0Q7 1 5 1q-1 2 0 4-2 1-2 4c0 5 3 6.500 7 7q-1 .5-1 2v4"/></symbol>
-<symbol id="copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.500 8.500v-2a2.500 2.500 0 0 0-2.500-2.500H6.500A2.500 2.500 0 0 0 4 6.500V13a2.500 2.500 0 0 0 2.500 2.500h2"/></symbol>
+<symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.500 8.500v-2a2.500 2.500 0 0 0-2.500-2.500H6.500A2.500 2.500 0 0 0 4 6.500V13a2.500 2.500 0 0 0 2.500 2.500h2"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
 <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
@@ -34,15 +35,14 @@
 </defs></svg>
 
 <div class="atmos" aria-hidden="true"></div>
-<div class="cursor-light" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
 
+<div class="cursor-light" aria-hidden="true"></div>
 <div class="nav-wrap">
-<nav class="nav" aria-label="Primary">
+<nav class="nav" aria-label="主导航">
   <a class="brand" href="#top" aria-label="Maocheng Qiu">MQ</a>
   <div class="nav-links">
     <i class="ind"></i>
-    <a href="#education"><span lang="zh-CN">教育</span><span lang="en">Education</span></a>
+    <a href="#education"><span lang="zh-CN">教育</span><span lang="en"><span class="full">Education</span><span class="short">Edu</span></span></a>
     <a href="#projects"><span lang="zh-CN">项目</span><span lang="en">Projects</span></a>
     <a href="#honors"><span lang="zh-CN">荣誉</span><span lang="en">Honors</span></a>
   </div>
@@ -74,127 +74,302 @@
 
 <main class="wrap">
 <header class="hero">
-  <div class="hero-text">
-    <p class="eyebrow reveal"><span lang="zh-CN">西安电子科技大学 · 物理学院</span><span lang="en">Xidian University · School of Physics</span></p>
-    <h1 class="reveal" style="--d:60ms"><span lang="zh-CN">邱茂城</span><span lang="en">Maocheng Qiu</span></h1>
-    <p class="alt-name reveal" style="--d:100ms"><span lang="zh-CN">Maocheng Qiu</span><span lang="en">邱茂城</span></p>
-    <p class="lead reveal" style="--d:160ms"><span lang="zh-CN">我是西安电子科技大学电子信息科学与技术专业的本科生。</span><span lang="en">I’m an undergraduate in Electronic Information Science and Technology at Xidian University.</span></p>
-    <p class="reveal" style="--d:220ms"><span lang="zh-CN">目前我在研究大语言模型智能体（LLM Agents）的优化与评估。</span><span lang="en">I work on optimizing and evaluating language model agents.</span></p>
-    <p class="reveal" style="--d:260ms"><span lang="zh-CN">此前做过嵌入式系统、模拟电路设计和 FPGA 开发。</span><span lang="en">My previous projects span embedded systems, analog circuits and FPGA development.</span></p>
-    <div class="actions reveal" style="--d:320ms">
-      <a class="btn primary" href="mailto:maochengqiu261@gmail.com" id="mail"><svg class="i"><use href="#mail"/></svg>Email</a>
-      <button class="btn round copy" id="copy" type="button"><svg class="i"><use href="#copy"/></svg></button>
-      <a class="btn" href="https://github.com/MaochengQiu"><svg class="i"><use href="#github"/></svg>GitHub</a>
-    </div>
+  <div class="identity">
+    <p class="eyebrow"><span lang="zh-CN">西安电子科技大学 · 物理学院</span><span lang="en">Xidian University · School of Physics</span></p>
+    <h1><span lang="zh-CN">邱茂城</span><span lang="en">Maocheng Qiu</span></h1>
+    <p class="alt-name"><span lang="zh-CN">Maocheng Qiu</span><span lang="en">邱茂城</span></p>
   </div>
-  <div class="portrait-col reveal" style="--d:200ms">
-    <div class="portrait card" id="portrait">
+  <div class="portrait-col">
+    <div class="portrait glass" id="portrait">
       <div class="portrait-inner">
         <img draggable="false" src="assets/portrait.webp" width="1086" height="1448" alt="邱茂城 · Maocheng Qiu" data-alt="Maocheng Qiu">
         <div class="glare"></div>
       </div>
     </div>
   </div>
+  <div class="intro">
+    <p class="lead"><span lang="zh-CN">我目前就读于西安电子科技大学物理学院，主修电子信息科学与技术。</span><span lang="en">I’m an undergraduate studying Electronic Information Science and Technology at Xidian University’s School of Physics.</span></p>
+    <p><span lang="zh-CN">我的研究兴趣主要集中在<strong>大语言模型智能体</strong>（LLM&nbsp;Agents）、<strong>智能体自我改进</strong>（Self&#8209;Improvement）与<strong>模型优化</strong>。我尤其关注智能体如何从与环境的交互中学习，逐步提升解决问题的能力。</span><span lang="en">My research interests include <strong>LLM agents</strong>, <strong>agent self-improvement</strong> and model optimization. I’m particularly interested in how agents learn from interacting with their environment and become better at solving problems.</span></p>
+    <p><span lang="zh-CN">此前，我也做过嵌入式系统、模拟电路和 FPGA 相关项目。这些经历让我对人工智能与底层计算系统的结合产生了兴趣。</span><span lang="en">I’ve also worked on embedded systems, analog circuit design and FPGA development. I’m curious about how the underlying computing hardware can shape the design of AI systems.</span></p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">
+        <span lang="zh-CN">查看项目</span><span lang="en">Projects</span>
+        <svg class="i down" aria-hidden="true"><use href="#up"/></svg>
+      </a>
+      <div class="contact">
+        <a class="btn" href="mailto:maochengqiu261@gmail.com" id="mail">
+          <svg class="i" aria-hidden="true"><use href="#mail-icon"/></svg>
+          <span lang="zh-CN">邮箱</span><span lang="en">Email</span>
+        </a>
+        <button class="icon-btn" id="copy" type="button" aria-label="复制邮箱"><svg class="i" aria-hidden="true"><use href="#copy-icon"/></svg></button>
+      </div>
+      <a class="btn" href="https://github.com/MaochengQiu"><svg class="i" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+    </div>
+  </div>
 </header>
 
 <section id="education" aria-labelledby="h-edu">
-  <h2 id="h-edu" class="reveal"><span lang="zh-CN">教育背景</span><span lang="en">Education</span></h2>
-  <div class="card edu reveal">
+  <h2 id="h-edu"><span lang="zh-CN">教育背景</span><span lang="en">Education</span></h2>
+  <div class="edu glass">
     <div class="edu-head">
       <h3><span lang="zh-CN">西安电子科技大学</span><span lang="en">Xidian University</span></h3>
-      <time><span lang="zh-CN">2025.09 – 2029.06（预计）</span><span lang="en">Sep 2025 – Jun 2029 (expected)</span></time>
+      <p><span lang="zh-CN">电子信息科学与技术 · 2025 级本科生</span><span lang="en">Undergraduate in Electronic Information Science and Technology</span></p>
+      <span class="period"><span lang="zh-CN">2025.09 – 2029.06（预计）</span><span lang="en">Sep 2025 – Jun 2029 (expected)</span></span>
+      <details class="courses">
+        <summary><span lang="zh-CN">核心课程</span><span lang="en">Core courses</span><svg class="i" aria-hidden="true"><use href="#chev"/></svg></summary>
+        <p><span lang="zh-CN">电路分析、模拟电子技术、数字电子技术、机器学习、程序设计</span><span lang="en">Circuit Analysis, Analog Electronics, Digital Electronics, Machine Learning, Programming</span></p>
+      </details>
     </div>
-    <p class="edu-sub"><span lang="zh-CN">物理学院 · 电子信息科学与技术 · 2025 级本科（大二）</span><span lang="en">School of Physics · Electronic Information Science and Technology · Undergraduate, enrolled in 2025</span></p>
     <dl class="edu-stats">
-      <div><dt><span lang="zh-CN">学年加权成绩</span><span lang="en">Weighted average</span></dt><dd><b data-count="94.69" data-dec="2">94.69</b><small>/ 100</small></dd></div>
-      <div><dt><span lang="zh-CN">专业排名</span><span lang="en">Rank in major</span></dt><dd><b data-count="3" data-dec="0">3</b><small>/ 174</small><em><span lang="zh-CN">前 1.7%</span><span lang="en">Top 1.7%</span></em></dd></div>
-      <div><dt>CET-6</dt><dd><b data-count="529" data-dec="0">529</b></dd></div>
+      <div><dt><span lang="zh-CN">学年加权成绩</span><span lang="en">Weighted average</span></dt><dd>94.69 <small>/ 100</small></dd></div>
+      <div><dt><span lang="zh-CN">专业排名</span><span lang="en">Rank in major</span></dt><dd>3 <small>/ 174</small><em><span lang="zh-CN">前 1.7%</span><span lang="en">Top 1.7%</span></em></dd></div>
+      <div><dt>CET-6</dt><dd>529</dd></div>
     </dl>
-    <div class="courses">
-      <span class="label"><span lang="zh-CN">核心课程</span><span lang="en">Core courses</span></span>
-      <span class="chip"><span lang="zh-CN">电路分析</span><span lang="en">Circuit Analysis</span></span>
-      <span class="chip"><span lang="zh-CN">模拟电子技术</span><span lang="en">Analog Electronics</span></span>
-      <span class="chip"><span lang="zh-CN">数字电子技术</span><span lang="en">Digital Electronics</span></span>
-      <span class="chip"><span lang="zh-CN">机器学习</span><span lang="en">Machine Learning</span></span>
-      <span class="chip"><span lang="zh-CN">程序设计</span><span lang="en">Programming</span></span>
-    </div>
   </div>
 </section>
 
 <section id="projects" aria-labelledby="h-proj">
-  <h2 id="h-proj" class="reveal"><span lang="zh-CN">精选项目</span><span lang="en">Selected Projects</span></h2>
+  <h2 id="h-proj"><span lang="zh-CN">精选项目</span><span lang="en">Selected Projects</span></h2>
   <div class="stack">
-
-    <article class="card project reveal">
+    <article class="project glass reveal" id="campus">
       <div class="body">
-        <div class="kicker"><span><span lang="zh-CN">LLM 应用 · 检索增强生成</span><span lang="en">LLM application · RAG</span></span></div>
-        <h3>CampusRAG</h3>
-<p class="tagline"><span lang="zh-CN">面向微信公众号与网页的校务问答与成绩查询系统</span><span lang="en">Campus Q&amp;A and grade lookup for WeChat and the web</span></p>
-<p><span lang="zh-CN">直接按字数切分校务 FAQ，可能把问题和答案分到两段。为此，系统先识别 Q/A 标记，将完整问答对作为检索单元；对普通文档则保留相邻片段的重叠内容，减少跨段信息丢失。</span><span lang="en">Fixed-length chunks can separate a question from its answer. The parser keeps marked FAQ pairs together and uses overlapping windows for unstructured documents.</span></p>
-<p><span lang="zh-CN">校务问题经混元向量化后，系统从 Qdrant 按余弦相似度检索最相关的 5 个片段，连同来源文件名交给模型。检索为空或异常时，改用文档全文作为上下文。</span><span lang="en">Qdrant retrieves the five closest passages by cosine similarity using Hunyuan embeddings. The model receives each passage with its source filename. Empty or failed searches fall back to the full text.</span></p>
-<p><span lang="zh-CN">查分走独立接口：学号、姓名与身份证后四位同时匹配才返回成绩，查询过程不调用语言模型。</span><span lang="en">A separate endpoint returns grades only when the student ID, name and last four ID characters match the database. No language model handles this lookup.</span></p>
-<ul class="tech"><li>FastAPI</li><li>Qdrant</li><li>SQLAlchemy</li></ul>
-<a class="link" href="https://github.com/MaochengQiu/CampusRAG"><span>GitHub</span><svg class="i"><use href="#arrow"/></svg></a>
+        <p class="kicker"><span lang="zh-CN">大模型应用 · 检索增强生成</span><span lang="en">LLM applications · Retrieval-augmented generation</span></p>
+        <h3>CampusRAG<span class="title-sep"> · </span><span lang="zh-CN">校务问答与成绩查询系统</span><span lang="en">Campus Q&amp;A and Grade Lookup</span></h3>
+        <ul class="tech"><li>FastAPI</li><li>Qdrant</li><li>Hunyuan</li><li>SQLAlchemy</li></ul>
+        <ul class="brief">
+          <li><strong><span lang="zh-CN">消息分流</span><span lang="en">Message routing</span></strong> <span lang="zh-CN">用 FastAPI 为微信公众号和网页提供统一后端。公众号收到“查成绩”时返回查询入口，其他文本进入知识库问答流程。</span><span lang="en">I built a FastAPI backend for WeChat and the web. The WeChat handler routes grade requests to a lookup page and other messages to the Q&amp;A service.</span></li>
+          <li><strong><span lang="zh-CN">文档检索</span><span lang="en">Retrieval</span></strong> <span lang="zh-CN">为避免问题和答案被切到不同段落，按 Q/A 标记提取完整问答对，对普通文档采用滑动窗口切分。用混元生成向量，在 Qdrant 中按余弦相似度检索。</span><span lang="en">To keep questions with their answers, I indexed marked FAQ pairs as single units and used overlapping windows for other documents. Qdrant searches these chunks using Hunyuan embeddings.</span></li>
+          <li><strong><span lang="zh-CN">成绩查询</span><span lang="en">Grade lookup</span></strong> <span lang="zh-CN">通过独立接口在数据库中匹配学号、姓名和身份证后四位。三项一致才返回成绩，查询全程不调用语言模型。</span><span lang="en">A separate endpoint matches student ID, name and the last four characters of the national ID against the database. Grades never pass through the language model.</span></li>
+        </ul>
+        <div class="project-links">
+          <a class="link" href="https://github.com/MaochengQiu/CampusRAG"><span lang="zh-CN">项目仓库</span><span lang="en">Repository</span><span class="sr-only"> CampusRAG</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="link" href="https://github.com/MaochengQiu/CampusRAG/blob/main/wechat-system/app/qa/retriever.py"><span lang="zh-CN">检索源码</span><span lang="en">Retrieval code</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
-      <div class="visual cuts"><svg viewBox="0 0 360 326" role="img" lang="zh-CN" aria-label="问答对与滑动窗口切分对照，单位为字符"><text x="18" y="28" font-size="16" fill="#e5f3ff" text-anchor="start">文档切分策略</text><text x="342" y="27" font-size="12" fill="#a0bfd9" text-anchor="end">retriever.py</text><rect x="18" y="42" width="324" height="1" rx="2" fill="#35546e"/><text x="18" y="69" font-size="13" fill="#8ddfff" text-anchor="start">FAQ  /  按问答边界切分</text><rect x="18" y="83" width="101" height="31" rx="2" fill="#254d73"/><rect x="18" y="83" width="32" height="31" rx="2" fill="#95dafa"/><text x="34" y="103" font-size="12" fill="#102b48" text-anchor="middle">Q1</text><text x="84.5" y="103" font-size="12" fill="#e5f3ff" text-anchor="middle">A1</text><rect x="123" y="83" width="128" height="31" rx="2" fill="#254d73"/><rect x="123" y="83" width="32" height="31" rx="2" fill="#95dafa"/><text x="139" y="103" font-size="12" fill="#102b48" text-anchor="middle">Q2</text><text x="203.0" y="103" font-size="12" fill="#e5f3ff" text-anchor="middle">A2</text><rect x="255" y="83" width="87" height="31" rx="2" fill="#254d73"/><rect x="255" y="83" width="32" height="31" rx="2" fill="#95dafa"/><text x="271" y="103" font-size="12" fill="#102b48" text-anchor="middle">Q3</text><text x="314.5" y="103" font-size="12" fill="#e5f3ff" text-anchor="middle">A3</text><text x="18" y="156" font-size="13" fill="#8ddfff" text-anchor="start">普通文本  /  滑动窗口</text><text x="342" y="156" font-size="12" fill="#a0bfd9" text-anchor="end">字符</text><rect x="24.0" y="188" width="1" height="86" rx="2" fill="#49657c"/><text x="24.0" y="182" font-size="11" fill="#a0bfd9" text-anchor="middle">0</text><rect x="120.0" y="188" width="1" height="86" rx="2" fill="#49657c"/><text x="120.0" y="182" font-size="11" fill="#a0bfd9" text-anchor="middle">400</text><rect x="216.0" y="188" width="1" height="86" rx="2" fill="#49657c"/><text x="216.0" y="182" font-size="11" fill="#a0bfd9" text-anchor="middle">800</text><rect x="336.0" y="188" width="1" height="86" rx="2" fill="#49657c"/><text x="336.0" y="182" font-size="11" fill="#a0bfd9" text-anchor="middle">1300</text><rect x="24" y="192" width="120" height="22" rx="2" fill="#30638e"/><text x="84" y="207" font-size="12" fill="#e5f3ff" text-anchor="middle">0 – 500</text><rect x="120" y="220" width="120" height="22" rx="2" fill="#30638e"/><text x="180" y="235" font-size="12" fill="#e5f3ff" text-anchor="middle">400 – 900</text><rect x="120" y="192" width="24" height="50" rx="2" fill="#7be5e4aa"/><rect x="216" y="248" width="120" height="22" rx="2" fill="#30638e"/><text x="276" y="263" font-size="12" fill="#e5f3ff" text-anchor="middle">800 – 1300</text><rect x="216" y="220" width="24" height="50" rx="2" fill="#7be5e4aa"/><text x="18" y="305" font-size="12" fill="#a0bfd9" text-anchor="start">窗口 500   /   步长 400</text><rect x="235" y="295" width="10" height="10" rx="2" fill="#70caca"/><text x="252" y="305" font-size="12" fill="#a1f3ef" text-anchor="start">重叠 100</text></svg><svg viewBox="0 0 360 326" role="img" lang="en" aria-label="FAQ pairs and sliding windows, in characters"><text x="18" y="28" font-size="16" fill="#e5f3ff" text-anchor="start">Document segmentation</text><text x="342" y="27" font-size="12" fill="#a0bfd9" text-anchor="end">retriever.py</text><rect x="18" y="42" width="324" height="1" rx="2" fill="#35546e"/><text x="18" y="69" font-size="13" fill="#8ddfff" text-anchor="start">FAQ  /  One pair per chunk</text><rect x="18" y="83" width="101" height="31" rx="2" fill="#254d73"/><rect x="18" y="83" width="32" height="31" rx="2" fill="#95dafa"/><text x="34" y="103" font-size="12" fill="#102b48" text-anchor="middle">Q1</text><text x="84.5" y="103" font-size="12" fill="#e5f3ff" text-anchor="middle">A1</text><rect x="123" y="83" width="128" height="31" rx="2" fill="#254d73"/><rect x="123" y="83" width="32" height="31" rx="2" fill="#95dafa"/><text x="139" y="103" font-size="12" fill="#102b48" text-anchor="middle">Q2</text><text x="203.0" y="103" font-size="12" fill="#e5f3ff" text-anchor="middle">A2</text><rect x="255" y="83" width="87" height="31" rx="2" fill="#254d73"/><rect x="255" y="83" width="32" height="31" rx="2" fill="#95dafa"/><text x="271" y="103" font-size="12" fill="#102b48" text-anchor="middle">Q3</text><text x="314.5" y="103" font-size="12" fill="#e5f3ff" text-anchor="middle">A3</text><text x="18" y="156" font-size="13" fill="#8ddfff" text-anchor="start">Plain text  /  Sliding windows</text><text x="342" y="156" font-size="12" fill="#a0bfd9" text-anchor="end">chars</text><rect x="24.0" y="188" width="1" height="86" rx="2" fill="#49657c"/><text x="24.0" y="182" font-size="11" fill="#a0bfd9" text-anchor="middle">0</text><rect x="120.0" y="188" width="1" height="86" rx="2" fill="#49657c"/><text x="120.0" y="182" font-size="11" fill="#a0bfd9" text-anchor="middle">400</text><rect x="216.0" y="188" width="1" height="86" rx="2" fill="#49657c"/><text x="216.0" y="182" font-size="11" fill="#a0bfd9" text-anchor="middle">800</text><rect x="336.0" y="188" width="1" height="86" rx="2" fill="#49657c"/><text x="336.0" y="182" font-size="11" fill="#a0bfd9" text-anchor="middle">1300</text><rect x="24" y="192" width="120" height="22" rx="2" fill="#30638e"/><text x="84" y="207" font-size="12" fill="#e5f3ff" text-anchor="middle">0 – 500</text><rect x="120" y="220" width="120" height="22" rx="2" fill="#30638e"/><text x="180" y="235" font-size="12" fill="#e5f3ff" text-anchor="middle">400 – 900</text><rect x="120" y="192" width="24" height="50" rx="2" fill="#7be5e4aa"/><rect x="216" y="248" width="120" height="22" rx="2" fill="#30638e"/><text x="276" y="263" font-size="12" fill="#e5f3ff" text-anchor="middle">800 – 1300</text><rect x="216" y="220" width="24" height="50" rx="2" fill="#7be5e4aa"/><text x="18" y="305" font-size="12" fill="#a0bfd9" text-anchor="start">Window 500   /   Stride 400</text><rect x="235" y="295" width="10" height="10" rx="2" fill="#70caca"/><text x="252" y="305" font-size="12" fill="#a1f3ef" text-anchor="start">Overlap 100</text></svg></div>
+      <div class="visual map-slot">
+        <div class="architecture" data-route="qa">
+          <div class="map-controls">
+            <div class="routes">
+              <button type="button" class="qa" data-route="qa" aria-pressed="true"><span lang="zh-CN">校务问答</span><span lang="en">Q&amp;A</span></button>
+              <button type="button" class="grades" data-route="grades" aria-pressed="false"><span lang="zh-CN">成绩查询</span><span lang="en">Grades</span></button>
+            </div>
+            <button type="button" class="map-zoom" aria-haspopup="dialog" aria-label="放大架构图"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></button>
+          </div>
+          <div class="map-graph">
+            <svg class="wires" viewBox="0 0 400 292" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <path id="inlet" pathLength="100" d="M100 36V44Q100 52 110 52H190Q200 52 200 60V68"/>
+                <path id="fork" pathLength="100" d="M200 108V116Q200 124 190 124H110Q100 124 100 132V140"/>
+                <path id="step" pathLength="100" d="M100 176V198"/>
+                <g id="branch">
+                  <use href="#fork"/><use href="#step"/><use href="#step" y="58"/>
+                </g>
+              </defs>
+              <g class="traces">
+                <use href="#inlet"/><use href="#inlet" transform="translate(400) scale(-1 1)"/>
+                <use href="#branch" class="qa"/><use href="#branch" class="grades" transform="translate(400) scale(-1 1)"/>
+              </g>
+              <g class="pulses">
+                <use href="#inlet"/><use href="#inlet" transform="translate(400) scale(-1 1)"/>
+                <g class="qa">
+                  <use href="#fork"/><use href="#step"/><use href="#step" y="58"/>
+                </g>
+                <g class="grades" transform="translate(400) scale(-1 1)">
+                  <use href="#fork"/><use href="#step"/><use href="#step" y="58"/>
+                </g>
+              </g>
+            </svg>
+            <div class="map-node entry"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16H8l-4 2 1-3a7 7 0 0 1-3-5c0-4 4-7 9-7 4 0 7 2 8 5"/><path d="M21 18l1 3-3-1c-5 1-9-1-9-5s3-6 7-6 7 5 4 9Z"/><path d="M8 9h.1M13 9h.1M14 14h.1M18 14h.1"/></svg><span lang="zh-CN">微信公众号</span><span lang="en">WeChat</span></div>
+            <div class="map-node entry"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.6h.1M9 6.6h.1"/></svg><span lang="zh-CN">网页端</span><span lang="en">Web</span></div>
+            <div class="map-node gateway"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg><span lang="zh-CN">FastAPI 网关</span><span lang="en">FastAPI</span></div>
+            <div class="map-node qa"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8.5 6.5 7 1M7 8.5l2 7M16.5 10l-5 6"/></svg><span lang="zh-CN">混元向量化</span><span lang="en">Embedding</span></div>
+            <div class="map-node grades"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 12 3 3 5-6"/></svg><span lang="zh-CN">身份核验</span><span lang="en">ID check</span></div>
+            <div class="map-node qa"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg><span lang="zh-CN">Qdrant 检索</span><span lang="en">Qdrant</span></div>
+            <div class="map-node grades"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>SQLAlchemy</div>
+            <div class="map-node qa"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-6 4V7a3 3 0 0 1 2-3ZM7 9h10M7 13h6"/></svg><span lang="zh-CN">模型生成回答</span><span lang="en">LLM answer</span></div>
+            <div class="map-node grades"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13a8 3.5 0 0 0 16 0v-13M4 12a8 3.5 0 0 0 16 0"/></svg><span lang="zh-CN">成绩数据库</span><span lang="en">Grade DB</span></div>
+          </div>
+          <div class="map-note" aria-live="polite">
+            <p class="qa"><span lang="zh-CN">按余弦相似度检索最多 5 个片段，模型结合原文和来源生成回答。</span><span lang="en">Qdrant retrieves up to five passages by cosine similarity. The model uses them and their sources to answer.</span></p>
+            <p class="grades"><span lang="zh-CN">学号、姓名和身份证后四位全部匹配后，独立接口直接返回成绩，全程不调用语言模型。</span><span lang="en">All three ID fields must match. A separate endpoint returns the grades without calling the language model.</span></p>
+          </div>
+        </div>
+      </div>
+      <details class="technical">
+        <summary><span lang="zh-CN">文档切分示意与检索流程</span><span lang="en">Chunking diagram and retrieval workflow</span><svg class="i" aria-hidden="true"><use href="#chev"/></svg></summary>
+        <div class="retrieval">
+      <figure class="cuts" role="img" aria-labelledby="diagram-title" aria-describedby="pair-method window-method diagram-caption">
+        <figcaption id="diagram-title"><span lang="zh-CN">文档切分策略</span><span lang="en">Document chunking</span><code>retriever.py</code></figcaption>
+        <div>
+          <p id="pair-method"><span lang="zh-CN">FAQ · 按问答边界切分</span><span lang="en">FAQ · One pair per chunk</span></p>
+          <div class="pairs">
+            <span><b>Q1</b>A1</span><span><b>Q2</b>A2</span><span><b>Q3</b>A3</span>
+          </div>
+          <p id="window-method"><span lang="zh-CN">普通文本 · 滑动窗口</span><span lang="en">Plain text · Sliding window</span></p>
+          <div class="windows">
+            <span>0 – 500</span><span>400 – 900</span><span>800 – 1300</span>
+          </div>
+        </div>
+        <div id="diagram-caption">
+          <span lang="zh-CN">窗口 500 · 步长 400</span><span lang="en">Size 500 · Step 400</span>
+          <span class="overlap"><span lang="zh-CN">重叠 100 字符</span><span lang="en">100 char overlap</span></span>
+        </div>
+      </figure>
+          <dl class="spec">
+          <div>
+            <dt><span lang="zh-CN">文档入库</span><span lang="en">Indexing</span></dt>
+            <dd><span lang="zh-CN">解析 TXT、Word 和 PDF 文件。对于普通文本，每次读取 500 个字符，向前移动 400 个字符，使跨段的句子在相邻片段中保留部分共同上下文。</span><span lang="en">The parser reads TXT, DOCX and PDF files. A 500-character window advances by 400 characters so that adjacent chunks share context across boundaries.</span></dd>
+          </div>
+          <div>
+            <dt><span lang="zh-CN">上下文构建</span><span lang="en">Building context</span></dt>
+            <dd><span lang="zh-CN">用混元将用户问题转为向量，在 Qdrant 中按余弦相似度检索。默认取最多 5 个片段，连同来源文件名传给模型。检索失败或没有可用文本时，改用文档全文。</span><span lang="en">Hunyuan embeds the query. Qdrant ranks passages by cosine similarity. The model receives up to five passages and their filenames. If retrieval fails or yields no usable text, the service falls back to the full document.</span></dd>
+          </div>
+          <div>
+            <dt><span lang="zh-CN">成绩导入</span><span lang="en">Data import</span></dt>
+            <dd><span lang="zh-CN">用 openpyxl 读取 Excel 成绩表，映射中英文表头，并支持全量替换或增量更新。查询接口按 IP 限制请求频率。</span><span lang="en">The importer maps Chinese and English Excel headers with openpyxl and supports replacement or incremental updates. The lookup endpoint limits requests by IP.</span></dd>
+          </div>
+          </dl>
+        </div>
+      </details>
     </article>
 
-    <article class="card project flip reveal">
-      <div class="visual">
-        <button class="media" type="button"><img draggable="false" src="assets/system.jpg" width="1536" height="1152" loading="lazy" alt="电赛系统实物与测试台" data-alt="Measurement hardware on the test bench"><span class="zoom"><svg class="i"><use href="#zoom"/></svg></span></button>
-      </div>
+    <article class="project flip glass reveal" id="ticup">
       <div class="body">
-        <div class="kicker"><span class="award"><span lang="zh-CN">TI 杯省赛三等奖</span><span lang="en">Provincial Third Prize</span></span><span><span lang="zh-CN">团队唯一硬件负责人</span><span lang="en">Sole hardware lead</span></span><time><span lang="zh-CN">2026.07 – 2026.08</span><span lang="en">Jul – Aug 2026</span></time></div>
-        <h3><span lang="zh-CN">宽带周期信号测量与频谱分析系统</span><span lang="en">Wideband Signal Measurement and Spectrum Analysis System</span></h3>
-        <p class="tagline"><span lang="zh-CN">在 1 MHz 强干扰下，稳定测出微弱周期信号。</span><span lang="en">Stable readings of weak periodic signals under 1 MHz interference.</span></p>
-        <p><span lang="zh-CN">作为团队唯一的硬件负责人，我完成了 STM32H743 四层扩展板、模拟前端和电源的设计，并负责整机联调。后级八阶 Sallen-Key 滤波器在 1 MHz 处衰减 28.84 dB，配合 2 MSPS 采集与 4096 点 FFT，叠加 200 mVpp 干扰时仍能稳定测量幅值与频率。</span><span lang="en">As the team's only hardware engineer, I designed the four-layer STM32H743 expansion board, the analog front end and the power supply, then integrated the full instrument. The eighth-order Sallen-Key filter attenuates 1 MHz by 28.84 dB. With 2 MSPS acquisition and a 4,096-point FFT, amplitude and frequency readings stay stable under a 200 mVpp interfering signal.</span></p>
-        <dl class="metrics">
-          <div><dt><span lang="zh-CN">测量范围</span><span lang="en">Range</span></dt><dd>10–500 kHz</dd></div>
-          <div><dt><span lang="zh-CN">1 MHz 处衰减</span><span lang="en">Rejection at 1 MHz</span></dt><dd>28.84 dB</dd></div>
-          <div><dt><span lang="zh-CN">采样率</span><span lang="en">Sample rate</span></dt><dd>2 MSPS</dd></div>
-          <div><dt><span lang="zh-CN">响应时间</span><span lang="en">Response</span></dt><dd>&lt; 1 s</dd></div>
-        </dl>
-        <ul class="tech"><li>STM32H743</li><li>OPA1612</li><li>Sallen-Key</li><li><span lang="zh-CN">四层 PCB</span><span lang="en">4-layer PCB</span></li><li>FFT</li></ul>
-        <button class="toggle" type="button" aria-expanded="false" aria-controls="spec"><span class="more"><span lang="zh-CN">展开技术细节</span><span lang="en">Show technical details</span></span><span class="less"><span lang="zh-CN">收起技术细节</span><span lang="en">Hide technical details</span></span><svg class="i"><use href="#chev"/></svg></button>
+        <div class="kicker">
+          <span class="award"><span lang="zh-CN">TI 杯陕西省赛 G 题 · 三等奖</span><span lang="en">Shaanxi TI Cup · Problem G · Third Prize</span></span>
+          <span lang="zh-CN">硬件负责人</span><span lang="en">Hardware lead</span>
+          <span lang="zh-CN">2026 年 7–8 月</span><span lang="en">Jul – Aug 2026</span>
+        </div>
+        <h3><span lang="zh-CN"><span class="phrase">周期信号测量</span><span class="phrase">与频谱分析装置</span></span><span lang="en">Periodic Signal Measurement and Spectrum Analysis</span></h3>
+        <ul class="tech"><li>STM32H743</li><li>OPA1612</li><li>Sallen-Key</li><li>FFT</li></ul>
+        <ul class="brief">
+          <li><strong><span lang="zh-CN">测量任务</span><span lang="en">Objective</span></strong> <span lang="zh-CN">在 1&nbsp;MHz、200&nbsp;mVpp 干扰下，测量 10–500&nbsp;kHz 周期信号的基频、谐波幅值、峰峰值和有效值。</span><span lang="en">Measure the fundamental frequency, harmonic amplitudes, peak-to-peak voltage and RMS of 10–500&nbsp;kHz signals under 1&nbsp;MHz, 200&nbsp;mVpp interference.</span></li>
+          <li><strong><span lang="zh-CN">硬件设计</span><span lang="en">Hardware</span></strong> <span lang="zh-CN">作为团队唯一的硬件负责人，我完成了四层扩展板、模拟前端和电源设计及整机联调。为兼顾通带平坦度与带外抑制，按八阶巴特沃斯响应统一分配后级四个二阶滤波单元的品质因数。</span><span lang="en">As the sole hardware engineer, I designed the four-layer expansion board, analog front end and power supply and integrated the instrument. I set the Q factors of four second-order stages for a single eighth-order Butterworth response.</span></li>
+          <li><strong><span lang="zh-CN">实测结果</span><span lang="en">Bench results</span></strong> <span lang="zh-CN">后级滤波器在 500&nbsp;kHz 处仅衰减 <b>0.13&nbsp;dB</b>，在 1&nbsp;MHz 处衰减 <b>28.84&nbsp;dB</b>。整机叠加干扰后未观察到明显混叠假峰，实测响应时间小于 1&nbsp;s。</span><span lang="en">The filter attenuated 500&nbsp;kHz by <b>0.13&nbsp;dB</b> and 1&nbsp;MHz by <b>28.84&nbsp;dB</b>. With interference added, the spectrum showed no obvious alias peaks. The instrument responded in under one second.</span></li>
+        </ul>
+        <div class="project-links">
+          <a class="link" href="https://github.com/MaochengQiu/2026TICup"><span lang="zh-CN">项目仓库</span><span lang="en">Repository</span><span class="sr-only"> TI Cup</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="link" href="https://github.com/MaochengQiu/2026TICup/blob/main/G_Device_Project_MC/2026电赛G题_设计报告.docx"><span lang="zh-CN">设计报告</span><span lang="en">Design report</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
-      <div class="panel" id="spec"><div>
+      <div class="visual gallery">
+        <figure>
+          <button class="media" type="button" aria-haspopup="dialog">
+            <img draggable="false" src="assets/system.jpg" width="1536" height="1152" loading="lazy" alt="周期信号测量装置与整机联调测试台" data-alt="Measurement hardware and test bench">
+            <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
+          </button>
+          <figcaption><span lang="zh-CN">整机联调 · 周期信号测量装置</span><span lang="en">Instrument on the test bench</span></figcaption>
+        </figure>
+        <figure>
+          <button class="media" type="button" aria-haspopup="dialog">
+            <img draggable="false" src="assets/filter-circuit.png" width="1742" height="1205" loading="lazy" alt="后级八阶低通滤波器，四个二阶 Sallen-Key 单元级联" data-alt="Four Sallen-Key stages form the eighth-order low-pass filter">
+            <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
+          </button>
+          <figcaption><span lang="zh-CN">八阶低通原理图</span><span lang="en">Filter schematic</span></figcaption>
+        </figure>
+        <figure>
+          <button class="media" type="button" aria-haspopup="dialog">
+            <img draggable="false" src="assets/filter-response.png" width="2400" height="1320" loading="lazy" alt="后级滤波器实测幅频曲线，500 kHz 为 −0.13 dB，1 MHz 为 −28.84 dB" data-alt="Measured response of the filter at 500 kHz (−0.13 dB) and 1 MHz (−28.84 dB)">
+            <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
+          </button>
+          <figcaption><span lang="zh-CN">实测幅频曲线</span><span lang="en">Measured response</span></figcaption>
+        </figure>
+      </div>
+      <details class="technical">
+        <summary><span lang="zh-CN">模拟前端、采样配置与误差分析</span><span lang="en">Analog front end, sampling and calibration</span><svg class="i" aria-hidden="true"><use href="#chev"/></svg></summary>
         <dl class="spec">
-          <div><dt><span lang="zh-CN">项目背景</span><span lang="en">Project brief</span></dt><dd><span lang="zh-CN">设计一套可在强高频干扰下工作的宽带小信号测量装置，实现周期信号的幅值、频率及频谱测量。系统由模拟前端、高速数据采集、数字信号处理、电源及人机交互模块组成。</span><span lang="en">Build an instrument that measures the amplitude, frequency and spectrum of weak periodic signals in the presence of strong high-frequency interference. The system combines an analog front end, high-speed data acquisition, digital signal processing, a power supply and a user interface.</span></dd></div>
-          <div><dt><span lang="zh-CN">系统架构与器件选型</span><span lang="en">Architecture and component selection</span></dt><dd><span lang="zh-CN">综合考虑 ADC 采样性能、FFT 运算需求及系统集成度，选用基于 ARM Cortex-M7 架构的 STM32H743，采用高阶模拟滤波与数字信号处理相结合的系统方案。</span><span lang="en">I chose the ARM Cortex-M7-based STM32H743 after evaluating ADC sampling performance, FFT workload and system integration. The design combines high-order analog filtering with digital signal processing.</span></dd></div>
-          <div><dt><span lang="zh-CN">单板硬件设计</span><span lang="en">Board design</span></dt><dd><span lang="zh-CN">备赛阶段围绕主控芯片设计系统扩展板，集成电源、晶振时钟、模拟信号处理及外围接口电路；使用嘉立创 EDA 完成原理图绘制、四层 PCB 布局布线及制板，采用外层信号、内层电源与地平面的叠层结构。</span><span lang="en">During competition preparation, I designed an expansion board integrating the power supply, crystal oscillator, analog signal processing and peripheral interfaces. I used EasyEDA to draw the schematic, route the four-layer PCB and prepare it for fabrication. The outer layers carry signals, with internal power and ground planes.</span></dd></div>
-          <div><dt><span lang="zh-CN">模拟前端设计</span><span lang="en">Analog front end</span></dt><dd><span lang="zh-CN">基于增益带宽积、压摆率及噪声指标选用 OPA1612 运放，设计前级四阶与后级八阶 Sallen-Key 巴特沃斯低通滤波器、8 倍增益放大及 1.65 V 直流偏置电路；后级实测 500 kHz 衰减 0.13 dB、1 MHz 衰减 28.84 dB。</span><span lang="en">I selected the OPA1612 based on gain-bandwidth product, slew rate and noise. I designed fourth- and eighth-order Sallen-Key Butterworth low-pass stages, an 8× amplifier and a 1.65 V DC bias circuit. The second filter stage measured 0.13 dB of attenuation at 500 kHz and 28.84 dB at 1 MHz.</span></dd></div>
-          <div><dt><span lang="zh-CN">供电与数模联调</span><span lang="en">Power and mixed-signal integration</span></dt><dd><span lang="zh-CN">基于 DC-DC 与低噪声 LDO 设计模拟正负电源，实现单路 5 V 整机供电；配合 14 位 ADC、定时器及 DMA 实现 2 MSPS 数据采集，结合 4096 点 FFT、多正弦最小二乘拟合及幅频特性校准完成整机联调。</span><span lang="en">I designed bipolar analog supplies using DC-DC converters and low-noise LDOs, allowing the entire system to run from one 5 V input. A 14-bit ADC, timer and DMA supported acquisition at 2 MSPS. System integration included a 4,096-point FFT, multi-sinusoid least-squares fitting and frequency response calibration.</span></dd></div>
-          <div><dt><span lang="zh-CN">测试与故障攻关</span><span lang="en">Testing and troubleshooting</span></dt><dd><span lang="zh-CN">使用示波器、万用表开展逐级测试与故障定位，实现 10–500 kHz 周期信号测量。叠加 1 MHz、200 mVpp 干扰时测量结果保持稳定，整机响应小于 1 s。</span><span lang="en">I tested each stage with an oscilloscope and multimeter to isolate faults. The system measured periodic signals over 10–500 kHz. Measurements remained stable with a 1 MHz, 200 mVpp interfering signal, and the system responded in under one second.</span></dd></div>
+          <div>
+            <dt><span lang="zh-CN">信号调理</span><span lang="en">Signal conditioning</span></dt>
+            <dd><span lang="zh-CN">输入缓冲后先经四阶低通，再放大 8 倍。后级采用四节 Sallen-Key 低通，按品质因数由低到高排列，最后叠加 1.65&nbsp;V 直流偏置，使信号落在单极性 ADC 的输入范围内。</span><span lang="en">A buffer and fourth-order low-pass stage precede the 8× amplifier. Four Sallen-Key stages follow in order of increasing Q. A 1.65&nbsp;V offset brings the signal into the unipolar ADC range.</span></dd>
+          </div>
+          <div>
+            <dt><span lang="zh-CN">单板与供电</span><span lang="en">Board and power</span></dt>
+            <dd><span lang="zh-CN">用嘉立创 EDA 完成原理图和四层 PCB 布线，外层走信号，内层布置电源与地平面。整机采用单路 5&nbsp;V 输入，先转换为 ±12&nbsp;V，再由低噪声 LDO 稳压至 ±5&nbsp;V，为模拟前端供电。</span><span lang="en">I drew the schematic and routed the four-layer PCB in EasyEDA with internal power and ground planes. The board converts a single 5&nbsp;V input to ±12&nbsp;V, then uses low-noise regulators to provide ±5&nbsp;V analog rails.</span></dd>
+          </div>
+          <div>
+            <dt><span lang="zh-CN">频谱分析</span><span lang="en">Spectral analysis</span></dt>
+            <dd><span lang="zh-CN">设计报告采用 2.0&nbsp;MS/s 采集 4096 点。现版固件默认由 TIM3 以 1.6&nbsp;MS/s 触发采样，每帧 8192 点，FFT 频点间隔约 195.3&nbsp;Hz。系统先定位谱峰，再精修基频，用多正弦最小二乘拟合估计各次谐波幅值。</span><span lang="en">The report describes 4,096 samples at 2.0&nbsp;MS/s. Current firmware uses TIM3 to acquire 8,192 samples at 1.6&nbsp;MS/s, giving 195.3&nbsp;Hz FFT bin spacing. The algorithm refines the fundamental after peak detection and fits multiple sinusoids by least squares.</span></dd>
+          </div>
+          <div>
+            <dt><span lang="zh-CN">幅值校准</span><span lang="en">Amplitude calibration</span></dt>
+            <dd><span lang="zh-CN">在 10–500&nbsp;kHz 范围选取 7 个频点标定，相邻点之间线性插值。设计报告对同一批 34 组单频数据回代后，峰峰值平均绝对误差为 0.207&nbsp;mV，最大绝对误差为 0.688&nbsp;mV。</span><span lang="en">Calibration uses linear interpolation between seven frequencies from 10 to 500&nbsp;kHz. Reapplying the correction to the same 34 single-tone cases gave a mean absolute peak-to-peak error of 0.207&nbsp;mV and a maximum of 0.688&nbsp;mV.</span></dd>
+          </div>
         </dl>
-      </div></div>
+      </details>
     </article>
 
-    <article class="card project reveal">
+    <article class="project glass reveal" id="fpga">
       <div class="body">
-        <div class="kicker"><span><span lang="zh-CN">FPGA · 数字图像处理</span><span lang="en">FPGA · Image processing</span></span></div>
-        <h3><span lang="zh-CN">基于易灵思 FPGA 的实时边缘检测</span><span lang="en">Real-Time Edge Detection on an Efinix FPGA</span></h3>
-        <p class="tagline"><span lang="zh-CN">把边缘检测从软件搬进硬件，直接处理实时视频流。</span><span lang="en">Edge detection moved from software into hardware, running on live video.</span></p>
-        <p><span lang="zh-CN">我将图像边缘检测算法转化为数字硬件实现，在易灵思 FPGA 上实时处理输入视频。板载按键可在灰度与边缘分屏、红色边缘叠加、梯度幅值三种显示模式间切换，并调整预处理方式与检测阈值。</span><span lang="en">I turned an edge detection algorithm into digital hardware that processes incoming video in real time on an Efinix FPGA. On-board buttons switch between three views (grayscale and edge split screen, red edge overlay and gradient magnitude) and adjust preprocessing and the detection threshold.</span></p>
-        <p><span lang="zh-CN">以电路板为测试对象，对比芯片引脚、连接器和丝印等细节的保留情况，以及轮廓连续性与背景噪声。</span><span lang="en">Using a circuit board as the test object, I compared how well pins, connectors and silkscreen survived, along with contour continuity and background noise.</span></p>
-        <dl class="metrics">
-          <div><dt><span lang="zh-CN">显示模式</span><span lang="en">Display modes</span></dt><dd>3</dd></div>
-          <div><dt><span lang="zh-CN">处理方式</span><span lang="en">Processing</span></dt><dd><span lang="zh-CN">实时视频流</span><span lang="en">Live video</span></dd></div>
-          <div><dt><span lang="zh-CN">可调参数</span><span lang="en">Tunable</span></dt><dd><span lang="zh-CN">预处理 · 阈值</span><span lang="en">Preprocess · Threshold</span></dd></div>
+        <p class="kicker"><span lang="zh-CN">嵌入式视觉 · 易灵思 FPGA</span><span lang="en">Embedded vision · Efinix FPGA</span></p>
+        <h3><span lang="zh-CN"><span class="phrase">FPGA 实时边缘检测</span><span class="phrase">与双目标识别</span></span><span lang="en">Real-Time FPGA Edge Detection and Dual-Object Recognition</span></h3>
+        <ul class="tech"><li>Ti60F225</li><li>MIPI CSI</li><li>DDR3</li><li>HDMI</li></ul>
+        <ul class="brief">
+          <li><strong><span lang="zh-CN">视频流水线</span><span lang="en">Video pipeline</span></strong> <span lang="zh-CN">在 Ti60F225 上打通摄像头采集、Bayer 重建、DDR3 三缓冲与 HDMI 输出。边缘检测核依次完成预处理、Sobel 梯度计算、非极大值抑制和局部双阈值连接，流水线填满后每拍处理一个有效像素。</span><span lang="en">I integrated camera capture, Bayer reconstruction, DDR3 triple buffering and HDMI output on a Ti60F225. The edge pipeline applies preprocessing, Sobel gradients, non-maximum suppression and local dual-threshold linking at one pixel per active clock.</span></li>
+          <li><strong><span lang="zh-CN">细节保留</span><span lang="en">Fine detail</span></strong> <span lang="zh-CN">为避免分屏缩小时丢失细线，灰度图隔列采样，边缘图将相邻两列按位取或。左右两幅图保留相同视野，便于逐处对照 PCB 走线与焊盘。</span><span lang="en">To preserve thin traces in split view, the grayscale preview samples alternate columns while the edge preview ORs each neighboring pair. Both halves show the same field of view.</span></li>
+          <li><strong><span lang="zh-CN">上板验证</span><span lang="en">On-board demo</span></strong> <span lang="zh-CN">独立的几何识别支路在中央 960 × 540 区域提取候选轮廓。上板实拍中，系统同时识别出彼此分离的<b>圆形和矩形</b>，并在画面中标出类别和轮廓。</span><span lang="en">A parallel geometry path searches a central 960 × 540 region. On the board, the system identified a separate <b>circle and rectangle</b> in the same frame and displayed their labels and contours.</span></li>
+        </ul>
+        <div class="project-links">
+          <a class="link" href="https://github.com/MaochengQiu/FPGA_Edge_Detection"><span lang="zh-CN">项目仓库</span><span lang="en">Repository</span><span class="sr-only"> FPGA</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="link" href="https://github.com/MaochengQiu/FPGA_Edge_Detection/blob/main/docs/BOARD_DEMO.md"><span lang="zh-CN">上板记录</span><span lang="en">Board demo</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="link" href="https://github.com/MaochengQiu/FPGA_Edge_Detection/blob/main/reports/V11_G3_VALIDATION.md"><span lang="zh-CN">验证报告</span><span lang="en">Validation</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="visual gallery">
+        <figure>
+          <button class="media" type="button" aria-haspopup="dialog">
+            <img draggable="false" src="assets/pcb-split.jpg" width="1432" height="805" loading="lazy" alt="摄像头拍摄 PCB 图案，显示器左右分别显示同一视野的灰度图和二值边缘图" data-alt="The monitor shows the grayscale input and binary edges for the same PCB scene">
+            <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
+          </button>
+          <figcaption><span lang="zh-CN">同视野分屏 · 灰度原图与二值边缘</span><span lang="en">Split view · Grayscale and binary edges</span></figcaption>
+        </figure>
+        <figure>
+          <button class="media" type="button" aria-haspopup="dialog">
+            <img draggable="false" src="assets/product-front.jpg" width="780" height="585" loading="lazy" alt="Ti60F225 开发板与双自由度摄像头云台" data-alt="Ti60F225 development board and two-axis camera mount">
+            <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
+          </button>
+          <figcaption><span lang="zh-CN">整机与相机云台</span><span lang="en">Board and camera</span></figcaption>
+        </figure>
+        <figure>
+          <button class="media" type="button" aria-haspopup="dialog">
+            <img draggable="false" src="assets/dual-target-g3.jpg" width="1129" height="1213" loading="lazy" alt="G3 固件上板实拍，屏幕标出圆和矩形两个目标" data-alt="G3 running on the board, with a circle and a rectangle identified together">
+            <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
+          </button>
+          <figcaption><span lang="zh-CN">双目标识别实拍</span><span lang="en">Two-object demo</span></figcaption>
+        </figure>
+      </div>
+      <details class="technical">
+        <summary><span lang="zh-CN">图像处理、识别范围与验证记录</span><span lang="en">Image processing, detection limits and validation</span><svg class="i" aria-hidden="true"><use href="#chev"/></svg></summary>
+        <dl class="spec">
+          <div>
+            <dt><span lang="zh-CN">显示与采集</span><span lang="en">Display and capture</span></dt>
+            <dd><span lang="zh-CN">HDMI 输出为 1920 × 1080、60&nbsp;Hz。现场状态栏显示摄像头每秒更新约 30 帧。板载按键支持 4 档预处理与 8 种显示模式，可调整阈值并冻结画面。</span><span lang="en">HDMI runs at 1920 × 1080 and 60&nbsp;Hz. The on-screen counter showed about 30 new camera frames per second. Buttons control four preprocessing settings, eight display modes, threshold adjustment and freeze.</span></dd>
+          </div>
+          <div>
+            <dt><span lang="zh-CN">几何识别</span><span lang="en">Geometry path</span></dt>
+            <dd><span lang="zh-CN">将每个 4 × 4 像素块内的边缘取或，缩小搜索范围。识别支路独立验证候选形状，用双缓冲在帧边界更新结果，最多处理两个位于中央区域内、彼此分离且完整的目标。</span><span lang="en">The geometry path OR-reduces 4 × 4 edge blocks before validating candidate shapes. A double buffer publishes results at frame boundaries for up to two complete, separated objects inside the central region.</span></dd>
+          </div>
+          <div>
+            <dt><span lang="zh-CN">时序与验证</span><span lang="en">Timing and tests</span></dt>
+            <dd><span lang="zh-CN">像素时钟为 148.5&nbsp;MHz，主图像核延迟 13,261 拍，约 89.3&nbsp;μs，不含曝光、DDR 和显示器延迟。RTL 仿真覆盖 84 帧边缘回归和 8 帧 RGB 全链路集成测试。</span><span lang="en">At a 148.5&nbsp;MHz pixel clock, the main image core adds 13,261 cycles (about 89.3&nbsp;μs), excluding exposure, DDR and display latency. RTL simulations covered 84 edge regression frames and eight full RGB pipeline frames.</span></dd>
+          </div>
         </dl>
-        <ul class="tech"><li>Efinix FPGA</li><li><span lang="zh-CN">边缘检测</span><span lang="en">Edge detection</span></li><li><span lang="zh-CN">视频处理</span><span lang="en">Video pipeline</span></li></ul>
-        <a class="link" href="https://github.com/MaochengQiu/FPGA_Edge_Detection"><span>GitHub</span><svg class="i"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="visual">
-        <button class="media" type="button"><img draggable="false" src="assets/edge.jpg" width="1536" height="1152" loading="lazy" alt="显示器上的电路板边缘检测结果" data-alt="Live PCB edge detection on the monitor"><span class="zoom"><svg class="i"><use href="#zoom"/></svg></span></button>
-      </div>
+        <div class="supplement">
+        <figure>
+          <button class="media" type="button" aria-haspopup="dialog">
+            <img draggable="false" src="assets/edge.jpg" width="1536" height="1152" loading="lazy" alt="密集 PCB 结构的边缘输出实拍" data-alt="Edge output for a densely populated PCB">
+            <span class="zoom"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg></span>
+          </button>
+          <figcaption><span lang="zh-CN">PCB 边缘输出实拍</span><span lang="en">PCB edge output</span></figcaption>
+        </figure>
+        </div>
+      </details>
     </article>
-
   </div>
 </section>
 
 <section id="honors" aria-labelledby="h-honors">
   <h2 id="h-honors" class="reveal"><span lang="zh-CN">荣誉奖项</span><span lang="en">Honors &amp; Awards</span></h2>
-  <div class="card honors reveal">
+  <div class="honors glass reveal">
     <div class="honor"><time>2026</time><span><span lang="zh-CN">西安电子科技大学一等奖学金</span><span lang="en">First-Class Scholarship, Xidian University</span></span></div>
     <div class="honor"><time>2026</time><span><span lang="zh-CN">陕西省第十届大学生（TI 杯）模拟及模数混合电路应用设计竞赛三等奖</span><span lang="en">Third Prize, 10th Shaanxi TI Cup Analog and Mixed-Signal Circuit Design Competition</span></span></div>
   </div>
@@ -208,9 +383,18 @@
 
 <dialog aria-labelledby="caption">
   <button class="close" type="button"><svg class="i"><use href="#close"/></svg></button>
-  <figure><img draggable="false" alt=""><figcaption id="caption"></figcaption></figure>
+  <figure>
+    <img draggable="false" alt="">
+    <figcaption id="caption" aria-live="polite"></figcaption>
+    <div class="viewer-controls">
+      <button class="prev" type="button"><svg class="i" aria-hidden="true"><use href="#chev"/></svg></button>
+      <a class="original" target="_blank" rel="noopener"><span lang="zh-CN">查看原图</span><span lang="en">Full image</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button class="next" type="button"><svg class="i" aria-hidden="true"><use href="#chev"/></svg></button>
+    </div>
+  </figure>
 </dialog>
+<dialog class="map-dialog" aria-label="CampusRAG 系统架构"></dialog>
 <div id="notice" role="status" hidden><svg class="i"><use href="#check"/></svg><span></span></div>
-<script src="main.js?v=window2"></script>
+<script src="main.js?v=5"></script>
 </body>
 </html>
